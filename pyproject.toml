@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "braid-engine"
+version = "0.3.0"
+description = "Cyclic k-ary hypergraph, exact-Q Borromean Lock x Key solver, Hodge 1-Laplacian harmonic hole detector, and Cayley-Menger 3-body convergence engine."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+braid = "braid.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["braid*"]

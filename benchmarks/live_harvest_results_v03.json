@@ -1,0 +1,94 @@
+{
+  "all_checks_executed": true,
+  "payload_sha256": "6d132db58ff848a71fb741821d80eeae83986160144d2cf684638ca0fe0e6fc0",
+  "schema": "braid.live_harvest_oracles.v03",
+  "summary_counts": {
+    "FALSIFIED": 1,
+    "PARTIAL": 1,
+    "VERIFIED": 1
+  },
+  "verifications": [
+    {
+      "arms": {
+        "arm0_raw_4bit_bf16": {
+          "exact_margin_preserved": false,
+          "mean_logit_sq_err": "8392705/1048576",
+          "router_tie_failures_of_16": 16,
+          "unique_margins_across_16_perms": 1
+        },
+        "arm1_siliquant_only_bf16": {
+          "exact_margin_preserved": false,
+          "mean_logit_sq_err": "1/1048576",
+          "router_tie_failures_of_16": 16,
+          "unique_margins_across_16_perms": 1
+        },
+        "arm2_detreduce_only_unwhitened": {
+          "exact_margin_preserved": false,
+          "mean_logit_sq_err": "8392705/1048576",
+          "router_tie_failures_of_16": 16,
+          "unique_margins_across_16_perms": 1
+        },
+        "arm3_full_3way_braid": {
+          "exact_margin_preserved": true,
+          "mean_logit_sq_err": "0/1",
+          "router_tie_failures_of_16": 0,
+          "unique_margins_across_16_perms": 1
+        }
+      },
+      "convergence_id": "MC-01",
+      "repos": [
+        "Moissanite-Labs/silikernels",
+        "Moissanite-Labs/siliquant",
+        "Moissanite-Labs/siliqwen"
+      ],
+      "takeaway": "Strict Borromean necessity confirmed: siliquant whitening alone suffers 16/16 BF16 1-ULP tie wipeout (sq err 1/1048576), DetReduce alone suffers 16/16 4-bit spike channel collapse (sq err 8392705/1048576), while the 3-way braid achieves 0/16 failures and 0/1 logit squared error across all 16 Split-K permutations.",
+      "true_margin": "1/1024",
+      "verdict": "VERIFIED"
+    },
+    {
+      "contraction_rate_rho": "4/7",
+      "convergence_id": "MC-03",
+      "critical_overhead_wall_g_star": "3/5",
+      "halting_step_k_star": 5,
+      "regime_critical_g_3_5": {
+        "beats_static": false,
+        "edp": "64/1"
+      },
+      "regime_fused_g_1_20": {
+        "beats_static": true,
+        "edp": "441/16",
+        "edp_float": 27.5625,
+        "ratio_vs_static": "441/1024"
+      },
+      "regime_unfused_g_2_3": {
+        "beats_static": false,
+        "edp": "625/9",
+        "edp_float": 69.4444,
+        "ratio_vs_static": "625/576"
+      },
+      "repos": [
+        "Foundation-0/aletheia",
+        "Moissanite-Labs/sililoop",
+        "Moissanite-Labs/silisense"
+      ],
+      "static_depth_k_max": 8,
+      "static_edp": "64/1",
+      "takeaway": "PARTIAL (regime-conditional): Gershgorin contraction (rho=4/7) halts at k*=5/8 and cuts EDP by 2.32x (64/1 -> 441/16) ONLY when halting-gate overhead satisfies g < (K_max - k*)/k* = 3/5; above g = 3/5 (e.g., unfused host sync g=2/3), EDP worsens to 625/9 (+8.51%).",
+      "verdict": "PARTIAL"
+    },
+    {
+      "convergence_id": "MC-05",
+      "repos": [
+        "Foundation-0/continuum",
+        "Moissanite-Labs/hone",
+        "aska-physical/optifab"
+      ],
+      "singular_to_sym_sq_ratio": "13/4",
+      "skew_energy_fraction_invariant": "3/5",
+      "skew_norm_sq": "18/1",
+      "sym_norm_sq": "12/1",
+      "takeaway": "FALSIFIED (direct transfer blocked by skew-symmetry obstruction): OptiFab's SPD SO(3) stiffness preconditioner preserves the 3/5 skew-symmetric energy fraction of non-symmetric attention operators Q K^T identically; transfer requires lifting to separate left/right (SVD/Wishart) preconditioning rather than symmetric congruence.",
+      "verdict": "FALSIFIED"
+    }
+  ]
+}

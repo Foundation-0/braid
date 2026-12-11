@@ -1,0 +1,85 @@
+name: Braid Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lean-and-python-r4:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Lean 4.36.0 (SHA-256 verified)
+        run: |
+          set -euo pipefail
+          LEAN_URL="https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_SHA256="2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          mkdir -p "$HOME/.local/lean-4.36.0"
+          curl -fSL "$LEAN_URL" -o /tmp/lean-4.36.0.tar.zst
+          echo "${LEAN_SHA256}  /tmp/lean-4.36.0.tar.zst" | sha256sum -c -
+          tar --use-compress-program=unzstd -xf /tmp/lean-4.36.0.tar.zst -C "$HOME/.local/lean-4.36.0" --strip-components=1
+          echo "$HOME/.local/lean-4.36.0/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/lean-4.36.0/bin/lean" --version
+
+      - name: Build BraidCore, verify 75/75 literal [] axioms, and run leanchecker --fresh
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build
+          lake env lean PrintAxioms.lean > /tmp/braid_axioms.txt
+          NON_EMPTY=$(grep -v "does not depend on any axioms" /tmp/braid_axioms.txt || true)
+          if [ -n "$NON_EMPTY" ]; then
+            echo "ERROR: non-empty axiom lines detected:"
+            echo "$NON_EMPTY"
+            exit 1
+          fi
+          COUNT=$(grep -c "does not depend on any axioms" /tmp/braid_axioms.txt)
+          echo "Verified literal [] axioms: ${COUNT}/75"
+          test "$COUNT" -eq 75
+          lake env leanchecker --fresh BraidCore
+
+      - name: Run 3x bit-exact R4 core, privacy, and AST test suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          python3 -I -B tests/test_braid_core.py > /tmp/core_1.json
+          python3 -I -O -B tests/test_braid_core.py > /tmp/core_2.json
+          python3 -I -B -W error tests/test_braid_core.py > /tmp/core_3.json
+          cmp /tmp/core_1.json /tmp/core_2.json
+          cmp /tmp/core_1.json /tmp/core_3.json
+          cat /tmp/core_1.json
+
+      - name: Run 3x bit-exact R4 v0.3 live-harvest verification oracles
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          python3 -I -B verifications/live_harvest_checks.py > /tmp/lh_1.json
+          python3 -I -O -B verifications/live_harvest_checks.py > /tmp/lh_2.json
+          python3 -I -B -W error verifications/live_harvest_checks.py > /tmp/lh_3.json
+          cmp /tmp/lh_1.json /tmp/lh_2.json
+          cmp /tmp/lh_1.json /tmp/lh_3.json
+          cat /tmp/lh_1.json
+
+      - name: Verify reproducible temporal benchmark parity against committed v0.2 receipt
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          python3 -B -m braid.cli bench --null-b 200 --seed 20261211 --out /tmp/bench_ci.json > /dev/null
+          cmp /tmp/bench_ci.json benchmarks/results_v02.json
+          echo "BENCHMARK_V02_BIT_EXACT_MATCH=PASS"
