@@ -1,0 +1,2633 @@
+{
+  "arms": {
+    "Braid-v0.1": {
+      "arm": "Braid-v0.1",
+      "counts": {
+        "hits_at_10": 12,
+        "hits_at_5": 12,
+        "oc_total": 12,
+        "oc_tp": 10,
+        "three_way_hits_10": 5,
+        "three_way_total": 5,
+        "total_gt": 12
+      },
+      "metrics_exact": {
+        "Borromean-3Way-Recall@10": "1/1",
+        "MRR": "7/8",
+        "Obstruction-Cancellation-Precision": "5/6",
+        "Recall@10": "1/1",
+        "Recall@5": "1/1"
+      },
+      "metrics_float": {
+        "Borromean-3Way-Recall@10": 1.0,
+        "MRR": 0.875,
+        "Obstruction-Cancellation-Precision": 0.8333,
+        "Recall@10": 1.0,
+        "Recall@5": 1.0
+      },
+      "per_case": [
+        {
+          "cutoff_ts": 10,
+          "false_positives_above_target": [],
+          "gt_id": "GT-01",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "borromean_3way",
+          "query_id": "siliquant:heteroscedastic_quant_wall",
+          "rank": 1,
+          "target_partners": [
+            "math0:hadamard_orth_rotation",
+            "pc-wsc:wishart_pullback_precond"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "math0:hadamard_orth_rotation",
+                "pc-wsc:wishart_pullback_precond"
+              ],
+              "reasons": [
+                "borromean_2key"
+              ],
+              "score": "2/1",
+              "score_float": 2.0
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "pc-wsc:wishart_pullback_precond"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "5/8",
+              "score_float": 0.625
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "math0:hadamard_orth_rotation"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "5/16",
+              "score_float": 0.3125
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 26,
+          "false_positives_above_target": [],
+          "gt_id": "GT-02",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "borromean_3way",
+          "query_id": "hone:l3_ternary_bandwidth_wall",
+          "rank": 1,
+          "target_partners": [
+            "holoemit:zero_spill_secded_kernel",
+            "incentre-lattices:d4_e8_spherical_shell"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "holoemit:zero_spill_secded_kernel",
+                "incentre-lattices:d4_e8_spherical_shell"
+              ],
+              "reasons": [
+                "borromean_2key",
+                "cayley_triad"
+              ],
+              "score": "137/48",
+              "score_float": 2.854167
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "ml-os:host_thermal_governor"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "5/4",
+              "score_float": 1.25
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "holoemit:zero_spill_secded_kernel",
+                "silikernels:detreduce_fixed_point"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "607/768",
+              "score_float": 0.790365
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "proven-commons:http_simplex_rate_limiter"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "167/250",
+              "score_float": 0.668
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "holoemit:zero_spill_secded_kernel"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "5/8",
+              "score_float": 0.625
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 16,
+          "false_positives_above_target": [],
+          "gt_id": "GT-03",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "borromean_3way",
+          "query_id": "fns:static_scalar_mandelbrot_wall",
+          "rank": 1,
+          "target_partners": [
+            "holosphere:su2_cayley_holonomy_scan",
+            "weft:exact_int_merkle_rollback"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "holosphere:su2_cayley_holonomy_scan",
+                "weft:exact_int_merkle_rollback"
+              ],
+              "reasons": [
+                "borromean_2key"
+              ],
+              "score": "2/1",
+              "score_float": 2.0
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "holosphere:su2_cayley_holonomy_scan"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "5/16",
+              "score_float": 0.3125
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "weft:exact_int_merkle_rollback"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "5/16",
+              "score_float": 0.3125
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 30,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "hone:h14a_contractive_falsified"
+              ],
+              "reasons": [
+                "lock_key_1",
+                "raw_overlap"
+              ],
+              "score": "1867617/400250",
+              "statuses": [
+                "FALSIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-04",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "borromean_3way",
+          "query_id": "hone:long_context_kv_wall",
+          "rank": 2,
+          "target_partners": [
+            "continuum:caelis_spherical_triad",
+            "math0:p11_lumpability_telescope"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "hone:h14a_contractive_falsified"
+              ],
+              "reasons": [
+                "lock_key_1",
+                "raw_overlap"
+              ],
+              "score": "1867617/400250",
+              "score_float": 4.666126
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "continuum:caelis_spherical_triad",
+                "math0:p11_lumpability_telescope"
+              ],
+              "reasons": [
+                "borromean_2key"
+              ],
+              "score": "2/1",
+              "score_float": 2.0
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "tokenpage:agent_codepage_codec"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "25/16",
+              "score_float": 1.5625
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": true,
+              "partners": [
+                "hone:h14a_contractive_falsified",
+                "hone:l3_ternary_bandwidth_wall"
+              ],
+              "reasons": [
+                "cayley_triad",
+                "hodge_hole"
+              ],
+              "score": "764111/625000",
+              "score_float": 1.222578
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "continuum:caelis_spherical_triad",
+                "optifab:nedo_so3_cartesian_defect"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "2132345897/2400000000",
+              "score_float": 0.888477
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 29,
+          "false_positives_above_target": [],
+          "gt_id": "GT-05",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cyclic_duality",
+          "query_id": "verge:m9_lean_axiom_auditor",
+          "rank": 1,
+          "target_partners": [
+            "math0:pure_init_kernel_core"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": true,
+              "partners": [
+                "math0:pure_init_kernel_core"
+              ],
+              "reasons": [
+                "cyclic_duality",
+                "key_unlocks_lock",
+                "lock_key_1",
+                "raw_overlap"
+              ],
+              "score": "73/8",
+              "score_float": 9.125
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "ground0:provenance_ledger_anchor"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "2357/2000",
+              "score_float": 1.1785
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "ground0:provenance_ledger_anchor",
+                "math0:pure_init_kernel_core"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "109728653/100000000",
+              "score_float": 1.097287
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "math0:fiberwise_domain_nonempty",
+                "math0:pure_init_kernel_core"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "359/384",
+              "score_float": 0.934896
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "formal-claims-audit:existential_fiber_vacuity",
+                "math0:pure_init_kernel_core"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "41/48",
+              "score_float": 0.854167
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 29,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "transverse-interp:geodesic_pullback_gi4"
+              ],
+              "reasons": [
+                "key_unlocks_lock",
+                "raw_overlap"
+              ],
+              "score": "25/8",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-06",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cyclic_retrodictive",
+          "query_id": "hone:h7_wishart_orthogonal_patch",
+          "rank": 2,
+          "target_partners": [
+            "pc-wsc:wishart_pullback_precond",
+            "transverse-interp:geodesic_pullback_gi4"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "transverse-interp:geodesic_pullback_gi4"
+              ],
+              "reasons": [
+                "key_unlocks_lock",
+                "raw_overlap"
+              ],
+              "score": "25/8",
+              "score_float": 3.125
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "pc-wsc:wishart_pullback_precond",
+                "transverse-interp:geodesic_pullback_gi4"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "59/64",
+              "score_float": 0.921875
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "holoemit:zero_spill_secded_kernel",
+                "hone:l3_ternary_bandwidth_wall"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "61/96",
+              "score_float": 0.635417
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "hone:l3_ternary_bandwidth_wall",
+                "incentre-lattices:d4_e8_spherical_shell"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "61/96",
+              "score_float": 0.635417
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "hone:l3_ternary_bandwidth_wall",
+                "transverse-interp:geodesic_pullback_gi4"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "61/96",
+              "score_float": 0.635417
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 20,
+          "false_positives_above_target": [],
+          "gt_id": "GT-07",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cyclic_duality",
+          "query_id": "continuum:caelis_spherical_triad",
+          "rank": 1,
+          "target_partners": [
+            "optifab:nedo_so3_cartesian_defect"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "optifab:nedo_so3_cartesian_defect"
+              ],
+              "reasons": [
+                "lock_key_1",
+                "raw_overlap"
+              ],
+              "score": "3907/800",
+              "score_float": 4.88375
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "point-charges:maxwell_eight_charge_equilibria"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "589/2000",
+              "score_float": 0.2945
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 15,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "siliquant:undamped_inv_dmin_falsified"
+              ],
+              "reasons": [
+                "lock_key_1",
+                "raw_overlap"
+              ],
+              "score": "9443/2000",
+              "statuses": [
+                "FALSIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-08",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cross_org_exact",
+          "query_id": "siliquant:dyadic_scale_quant_error",
+          "rank": 2,
+          "target_partners": [
+            "bayt-al-hikma:stern_brocot_mediant"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:undamped_inv_dmin_falsified"
+              ],
+              "reasons": [
+                "lock_key_1",
+                "raw_overlap"
+              ],
+              "score": "9443/2000",
+              "score_float": 4.7215
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "bayt-al-hikma:stern_brocot_mediant"
+              ],
+              "reasons": [
+                "lock_key_1",
+                "raw_overlap"
+              ],
+              "score": "37/8",
+              "score_float": 4.625
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": true,
+              "partners": [
+                "siliquant:heteroscedastic_quant_wall",
+                "siliquant:undamped_inv_dmin_falsified"
+              ],
+              "reasons": [
+                "cayley_triad",
+                "hodge_hole"
+              ],
+              "score": "453700441/300000000",
+              "score_float": 1.512335
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "bayt-al-hikma:stern_brocot_mediant",
+                "siliquant:undamped_inv_dmin_falsified"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "117925753/150000000",
+              "score_float": 0.786172
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "bayt-al-hikma:stern_brocot_mediant",
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "37/48",
+              "score_float": 0.770833
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 23,
+          "false_positives_above_target": [],
+          "gt_id": "GT-09",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cross_org_exact",
+          "query_id": "math0:fiberwise_domain_nonempty",
+          "rank": 1,
+          "target_partners": [
+            "formal-claims-audit:existential_fiber_vacuity"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "formal-claims-audit:existential_fiber_vacuity"
+              ],
+              "reasons": [
+                "key_unlocks_lock",
+                "raw_overlap"
+              ],
+              "score": "79/16",
+              "score_float": 4.9375
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": true,
+              "partners": [
+                "formal-claims-audit:existential_fiber_vacuity",
+                "ground0:provenance_ledger_anchor"
+              ],
+              "reasons": [
+                "cayley_triad",
+                "retrodictive_cycle"
+              ],
+              "score": "1210779289/800000000",
+              "score_float": 1.513474
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "proven-commons:cbor_canonical_codec"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "15/16",
+              "score_float": 0.9375
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "ground0:provenance_ledger_anchor"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "707/800",
+              "score_float": 0.88375
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "formal-claims-audit:existential_fiber_vacuity",
+                "math0:hadamard_orth_rotation"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "87/128",
+              "score_float": 0.679688
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 24,
+          "false_positives_above_target": [],
+          "gt_id": "GT-10",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cross_org_exact",
+          "query_id": "optifab:acausal_dispersion_leak",
+          "rank": 1,
+          "target_partners": [
+            "spectral-inertia:sylvester_hankel_farkas"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "spectral-inertia:sylvester_hankel_farkas"
+              ],
+              "reasons": [
+                "lock_key_1",
+                "raw_overlap"
+              ],
+              "score": "37/8",
+              "score_float": 4.625
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "gravity:kids1000_cosmology_residual"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "707/800",
+              "score_float": 0.88375
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "continuum:caelis_spherical_triad",
+                "optifab:nedo_so3_cartesian_defect"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "16156453/24000000",
+              "score_float": 0.673186
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "optifab:nedo_so3_cartesian_defect",
+                "spectral-inertia:sylvester_hankel_farkas"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "61/96",
+              "score_float": 0.635417
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "optifab:nedo_so3_cartesian_defect",
+                "transverse-interp:gi1_nominal_pt_falsified"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "1/2",
+              "score_float": 0.5
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 27,
+          "false_positives_above_target": [],
+          "gt_id": "GT-11",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cross_org_exact",
+          "query_id": "siliqwen:bf16_splitk_tie_drift",
+          "rank": 1,
+          "target_partners": [
+            "silikernels:detreduce_fixed_point"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "silikernels:detreduce_fixed_point"
+              ],
+              "reasons": [
+                "lock_key_1",
+                "raw_overlap"
+              ],
+              "score": "37/8",
+              "score_float": 4.625
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": true,
+              "partners": [
+                "silikernels:detreduce_fixed_point",
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "cayley_triad",
+                "hodge_hole"
+              ],
+              "score": "155/128",
+              "score_float": 1.210938
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "silitok:bos_prefix_contract"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "15/16",
+              "score_float": 0.9375
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:dyadic_scale_quant_error",
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "607/768",
+              "score_float": 0.790365
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:heteroscedastic_quant_wall",
+                "siliquant:undamped_inv_dmin_falsified"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "770443/1000000",
+              "score_float": 0.770443
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 26,
+          "false_positives_above_target": [],
+          "gt_id": "GT-12",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cross_org_exact",
+          "query_id": "continuum:pulsed_wave_tr_asymmetry",
+          "rank": 1,
+          "target_partners": [
+            "math0:strang_bch_commutator"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "math0:strang_bch_commutator"
+              ],
+              "reasons": [
+                "lock_key_1",
+                "raw_overlap"
+              ],
+              "score": "79/16",
+              "score_float": 4.9375
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "venturi-collars:boundary_layer_attachment"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "5/4",
+              "score_float": 1.25
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "gravity:kids1000_cosmology_residual"
+              ],
+              "reasons": [
+                "raw_overlap"
+              ],
+              "score": "707/800",
+              "score_float": 0.88375
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "continuum:caelis_spherical_triad",
+                "math0:strang_bch_commutator"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "87/128",
+              "score_float": 0.679688
+            },
+            {
+              "is_borromean": true,
+              "is_cyclic": false,
+              "partners": [
+                "math0:hadamard_orth_rotation",
+                "math0:strang_bch_commutator"
+              ],
+              "reasons": [
+                "cayley_triad"
+              ],
+              "score": "87/128",
+              "score_float": 0.679688
+            }
+          ]
+        }
+      ]
+    },
+    "DAG-Citation": {
+      "arm": "DAG-Citation",
+      "counts": {
+        "hits_at_10": 2,
+        "hits_at_5": 2,
+        "oc_total": 12,
+        "oc_tp": 1,
+        "three_way_hits_10": 0,
+        "three_way_total": 5,
+        "total_gt": 12
+      },
+      "metrics_exact": {
+        "Borromean-3Way-Recall@10": "0/1",
+        "MRR": "5/72",
+        "Obstruction-Cancellation-Precision": "1/12",
+        "Recall@10": "1/6",
+        "Recall@5": "1/6"
+      },
+      "metrics_float": {
+        "Borromean-3Way-Recall@10": 0.0,
+        "MRR": 0.0694,
+        "Obstruction-Cancellation-Precision": 0.0833,
+        "Recall@10": 0.1667,
+        "Recall@5": 0.1667
+      },
+      "per_case": [
+        {
+          "cutoff_ts": 10,
+          "false_positives_above_target": [],
+          "gt_id": "GT-01",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "borromean_3way",
+          "query_id": "siliquant:heteroscedastic_quant_wall",
+          "rank": null,
+          "target_partners": [
+            "math0:hadamard_orth_rotation",
+            "pc-wsc:wishart_pullback_precond"
+          ],
+          "top_predictions": []
+        },
+        {
+          "cutoff_ts": 26,
+          "false_positives_above_target": [],
+          "gt_id": "GT-02",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "borromean_3way",
+          "query_id": "hone:l3_ternary_bandwidth_wall",
+          "rank": null,
+          "target_partners": [
+            "holoemit:zero_spill_secded_kernel",
+            "incentre-lattices:d4_e8_spherical_shell"
+          ],
+          "top_predictions": []
+        },
+        {
+          "cutoff_ts": 16,
+          "false_positives_above_target": [],
+          "gt_id": "GT-03",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "borromean_3way",
+          "query_id": "fns:static_scalar_mandelbrot_wall",
+          "rank": null,
+          "target_partners": [
+            "holosphere:su2_cayley_holonomy_scan",
+            "weft:exact_int_merkle_rollback"
+          ],
+          "top_predictions": []
+        },
+        {
+          "cutoff_ts": 30,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "hone:l3_ternary_bandwidth_wall"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "statuses": [
+                "PARTIAL"
+              ]
+            },
+            {
+              "partners": [
+                "hone:h14a_contractive_falsified"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "statuses": [
+                "FALSIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "hone:h7_wishart_orthogonal_patch"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-04",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "borromean_3way",
+          "query_id": "hone:long_context_kv_wall",
+          "rank": null,
+          "target_partners": [
+            "continuum:caelis_spherical_triad",
+            "math0:p11_lumpability_telescope"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "hone:l3_ternary_bandwidth_wall"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "score_float": 1.0
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "hone:h14a_contractive_falsified"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "score_float": 0.75
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "hone:h7_wishart_orthogonal_patch"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "score_float": 0.75
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 29,
+          "false_positives_above_target": [],
+          "gt_id": "GT-05",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "cyclic_duality",
+          "query_id": "verge:m9_lean_axiom_auditor",
+          "rank": null,
+          "target_partners": [
+            "math0:pure_init_kernel_core"
+          ],
+          "top_predictions": []
+        },
+        {
+          "cutoff_ts": 29,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "hone:l3_ternary_bandwidth_wall"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "statuses": [
+                "PARTIAL"
+              ]
+            },
+            {
+              "partners": [
+                "hone:h14a_contractive_falsified"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "statuses": [
+                "FALSIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-06",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "cyclic_retrodictive",
+          "query_id": "hone:h7_wishart_orthogonal_patch",
+          "rank": null,
+          "target_partners": [
+            "pc-wsc:wishart_pullback_precond",
+            "transverse-interp:geodesic_pullback_gi4"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "hone:l3_ternary_bandwidth_wall"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "score_float": 1.0
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "hone:h14a_contractive_falsified"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "score_float": 0.75
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 20,
+          "false_positives_above_target": [],
+          "gt_id": "GT-07",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "cyclic_duality",
+          "query_id": "continuum:caelis_spherical_triad",
+          "rank": null,
+          "target_partners": [
+            "optifab:nedo_so3_cartesian_defect"
+          ],
+          "top_predictions": []
+        },
+        {
+          "cutoff_ts": 15,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "statuses": [
+                "PARTIAL"
+              ]
+            },
+            {
+              "partners": [
+                "siliquant:undamped_inv_dmin_falsified"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "statuses": [
+                "FALSIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-08",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "cross_org_exact",
+          "query_id": "siliquant:dyadic_scale_quant_error",
+          "rank": null,
+          "target_partners": [
+            "bayt-al-hikma:stern_brocot_mediant"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "score_float": 1.0
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:undamped_inv_dmin_falsified"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "score_float": 0.75
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 23,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "ground0:provenance_ledger_anchor"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "math0:hadamard_orth_rotation"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-09",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cross_org_exact",
+          "query_id": "math0:fiberwise_domain_nonempty",
+          "rank": 3,
+          "target_partners": [
+            "formal-claims-audit:existential_fiber_vacuity"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "ground0:provenance_ledger_anchor"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "score_float": 1.0
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "math0:hadamard_orth_rotation"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "score_float": 1.0
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "formal-claims-audit:existential_fiber_vacuity"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "score_float": 0.75
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 24,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "optifab:nedo_so3_cartesian_defect"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "statuses": [
+                "PARTIAL"
+              ]
+            }
+          ],
+          "gt_id": "GT-10",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "cross_org_exact",
+          "query_id": "optifab:acausal_dispersion_leak",
+          "rank": null,
+          "target_partners": [
+            "spectral-inertia:sylvester_hankel_farkas"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "optifab:nedo_so3_cartesian_defect"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "score_float": 1.0
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 27,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "statuses": [
+                "PARTIAL"
+              ]
+            }
+          ],
+          "gt_id": "GT-11",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cross_org_exact",
+          "query_id": "siliqwen:bf16_splitk_tie_drift",
+          "rank": 2,
+          "target_partners": [
+            "silikernels:detreduce_fixed_point"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "score_float": 1.0
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "silikernels:detreduce_fixed_point"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "score_float": 0.75
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:dyadic_scale_quant_error"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "score_float": 0.75
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:undamped_inv_dmin_falsified"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "3/4",
+              "score_float": 0.75
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "holoemit:zero_spill_secded_kernel"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/3",
+              "score_float": 0.333333
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 26,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "continuum:caelis_spherical_triad"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-12",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "cross_org_exact",
+          "query_id": "continuum:pulsed_wave_tr_asymmetry",
+          "rank": null,
+          "target_partners": [
+            "math0:strang_bch_commutator"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "continuum:caelis_spherical_triad"
+              ],
+              "reasons": [
+                "dag_citation_path"
+              ],
+              "score": "1/1",
+              "score_float": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    "Pairwise-Lexical-RAG": {
+      "arm": "Pairwise-Lexical-RAG",
+      "counts": {
+        "hits_at_10": 3,
+        "hits_at_5": 3,
+        "oc_total": 28,
+        "oc_tp": 2,
+        "three_way_hits_10": 0,
+        "three_way_total": 5,
+        "total_gt": 12
+      },
+      "metrics_exact": {
+        "Borromean-3Way-Recall@10": "0/1",
+        "MRR": "1/10",
+        "Obstruction-Cancellation-Precision": "1/14",
+        "Recall@10": "1/4",
+        "Recall@5": "1/4"
+      },
+      "metrics_float": {
+        "Borromean-3Way-Recall@10": 0.0,
+        "MRR": 0.1,
+        "Obstruction-Cancellation-Precision": 0.0714,
+        "Recall@10": 0.25,
+        "Recall@5": 0.25
+      },
+      "per_case": [
+        {
+          "cutoff_ts": 10,
+          "false_positives_above_target": [],
+          "gt_id": "GT-01",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "borromean_3way",
+          "query_id": "siliquant:heteroscedastic_quant_wall",
+          "rank": null,
+          "target_partners": [
+            "math0:hadamard_orth_rotation",
+            "pc-wsc:wishart_pullback_precond"
+          ],
+          "top_predictions": []
+        },
+        {
+          "cutoff_ts": 26,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "ml-os:host_thermal_governor"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "717/5000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "weft:exact_int_merkle_rollback"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "281/5000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "tokenpage:agent_codepage_codec"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "21/400",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-02",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "borromean_3way",
+          "query_id": "hone:l3_ternary_bandwidth_wall",
+          "rank": null,
+          "target_partners": [
+            "holoemit:zero_spill_secded_kernel",
+            "incentre-lattices:d4_e8_spherical_shell"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "ml-os:host_thermal_governor"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "717/5000",
+              "score_float": 0.1434
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "weft:exact_int_merkle_rollback"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "281/5000",
+              "score_float": 0.0562
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "tokenpage:agent_codepage_codec"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "21/400",
+              "score_float": 0.0525
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "proven-commons:http_simplex_rate_limiter"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "233/5000",
+              "score_float": 0.0466
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "301/10000",
+              "score_float": 0.0301
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 16,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "bayt-al-hikma:stern_brocot_mediant"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "17/250",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "33/500",
+              "statuses": [
+                "PARTIAL"
+              ]
+            },
+            {
+              "partners": [
+                "siliquant:dyadic_scale_quant_error"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "3/125",
+              "statuses": [
+                "GAP"
+              ]
+            }
+          ],
+          "gt_id": "GT-03",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "borromean_3way",
+          "query_id": "fns:static_scalar_mandelbrot_wall",
+          "rank": null,
+          "target_partners": [
+            "holosphere:su2_cayley_holonomy_scan",
+            "weft:exact_int_merkle_rollback"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "bayt-al-hikma:stern_brocot_mediant"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "17/250",
+              "score_float": 0.068
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "33/500",
+              "score_float": 0.066
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:dyadic_scale_quant_error"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "3/125",
+              "score_float": 0.024
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:undamped_inv_dmin_falsified"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "181/10000",
+              "score_float": 0.0181
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 30,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "tokenpage:agent_codepage_codec"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "1971/10000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "silitok:bos_prefix_contract"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "41/625",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "hone:h14a_contractive_falsified"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "141/2500",
+              "statuses": [
+                "FALSIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-04",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "borromean_3way",
+          "query_id": "hone:long_context_kv_wall",
+          "rank": null,
+          "target_partners": [
+            "continuum:caelis_spherical_triad",
+            "math0:p11_lumpability_telescope"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "tokenpage:agent_codepage_codec"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "1971/10000",
+              "score_float": 0.1971
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "silitok:bos_prefix_contract"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "41/625",
+              "score_float": 0.0656
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "hone:h14a_contractive_falsified"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "141/2500",
+              "score_float": 0.0564
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "ml-os:host_thermal_governor"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "3/200",
+              "score_float": 0.015
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "proven-commons:http_simplex_rate_limiter"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "131/10000",
+              "score_float": 0.0131
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 29,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "ground0:provenance_ledger_anchor"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "2303/10000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-05",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cyclic_duality",
+          "query_id": "verge:m9_lean_axiom_auditor",
+          "rank": 2,
+          "target_partners": [
+            "math0:pure_init_kernel_core"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "ground0:provenance_ledger_anchor"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "2303/10000",
+              "score_float": 0.2303
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "math0:pure_init_kernel_core"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "36/625",
+              "score_float": 0.0576
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "proven-commons:cbor_canonical_codec"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "14/625",
+              "score_float": 0.0224
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "math0:fiberwise_domain_nonempty"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "27/2000",
+              "score_float": 0.0135
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "silikernels:detreduce_fixed_point"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "99/10000",
+              "score_float": 0.0099
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 29,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "math0:hadamard_orth_rotation"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "597/10000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "pc-wsc:wishart_pullback_precond"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "569/10000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "siliqwen:bf16_splitk_tie_drift"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "79/5000",
+              "statuses": [
+                "GAP"
+              ]
+            }
+          ],
+          "gt_id": "GT-06",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "cyclic_retrodictive",
+          "query_id": "hone:h7_wishart_orthogonal_patch",
+          "rank": null,
+          "target_partners": [
+            "pc-wsc:wishart_pullback_precond",
+            "transverse-interp:geodesic_pullback_gi4"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "math0:hadamard_orth_rotation"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "597/10000",
+              "score_float": 0.0597
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "pc-wsc:wishart_pullback_precond"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "569/10000",
+              "score_float": 0.0569
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliqwen:bf16_splitk_tie_drift"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "79/5000",
+              "score_float": 0.0158
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "silitok:bos_prefix_contract"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "8/625",
+              "score_float": 0.0128
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "gravity:kids1000_cosmology_residual"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "127/10000",
+              "score_float": 0.0127
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 20,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "holosphere:su2_cayley_holonomy_scan"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "269/5000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "silikernels:detreduce_fixed_point"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "501/10000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "incentre-lattices:d4_e8_spherical_shell"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "153/5000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-07",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "cyclic_duality",
+          "query_id": "continuum:caelis_spherical_triad",
+          "rank": null,
+          "target_partners": [
+            "optifab:nedo_so3_cartesian_defect"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "holosphere:su2_cayley_holonomy_scan"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "269/5000",
+              "score_float": 0.0538
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "silikernels:detreduce_fixed_point"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "501/10000",
+              "score_float": 0.0501
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "incentre-lattices:d4_e8_spherical_shell"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "153/5000",
+              "score_float": 0.0306
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "point-charges:maxwell_eight_charge_equilibria"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "259/10000",
+              "score_float": 0.0259
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 15,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "siliquant:undamped_inv_dmin_falsified"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "1027/10000",
+              "statuses": [
+                "FALSIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "757/10000",
+              "statuses": [
+                "PARTIAL"
+              ]
+            },
+            {
+              "partners": [
+                "tokenpage:agent_codepage_codec"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "673/10000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "gravity:kids1000_cosmology_residual"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "293/5000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-08",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cross_org_exact",
+          "query_id": "siliquant:dyadic_scale_quant_error",
+          "rank": 5,
+          "target_partners": [
+            "bayt-al-hikma:stern_brocot_mediant"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:undamped_inv_dmin_falsified"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "1027/10000",
+              "score_float": 0.1027
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "siliquant:heteroscedastic_quant_wall"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "757/10000",
+              "score_float": 0.0757
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "tokenpage:agent_codepage_codec"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "673/10000",
+              "score_float": 0.0673
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "gravity:kids1000_cosmology_residual"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "293/5000",
+              "score_float": 0.0586
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "bayt-al-hikma:stern_brocot_mediant"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "101/2500",
+              "score_float": 0.0404
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 23,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "proven-commons:cbor_canonical_codec"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "127/1000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "ground0:provenance_ledger_anchor"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "269/10000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-09",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "cross_org_exact",
+          "query_id": "math0:fiberwise_domain_nonempty",
+          "rank": null,
+          "target_partners": [
+            "formal-claims-audit:existential_fiber_vacuity"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "proven-commons:cbor_canonical_codec"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "127/1000",
+              "score_float": 0.127
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "ground0:provenance_ledger_anchor"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "269/10000",
+              "score_float": 0.0269
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 24,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "gravity:kids1000_cosmology_residual"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "1717/10000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-10",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "cross_org_exact",
+          "query_id": "optifab:acausal_dispersion_leak",
+          "rank": null,
+          "target_partners": [
+            "spectral-inertia:sylvester_hankel_farkas"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "gravity:kids1000_cosmology_residual"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "1717/10000",
+              "score_float": 0.1717
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 27,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "silitok:bos_prefix_contract"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "309/2000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-11",
+          "hit_at_10": true,
+          "hit_at_5": true,
+          "kind": "cross_org_exact",
+          "query_id": "siliqwen:bf16_splitk_tie_drift",
+          "rank": 2,
+          "target_partners": [
+            "silikernels:detreduce_fixed_point"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "silitok:bos_prefix_contract"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "309/2000",
+              "score_float": 0.1545
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "silikernels:detreduce_fixed_point"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "683/10000",
+              "score_float": 0.0683
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "gravity:kids1000_cosmology_residual"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "117/5000",
+              "score_float": 0.0234
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "venturi-collars:boundary_layer_attachment"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "111/5000",
+              "score_float": 0.0222
+            }
+          ]
+        },
+        {
+          "cutoff_ts": 26,
+          "false_positives_above_target": [
+            {
+              "partners": [
+                "venturi-collars:boundary_layer_attachment"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "359/2000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "gravity:kids1000_cosmology_residual"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "1287/10000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            },
+            {
+              "partners": [
+                "continuum:caelis_spherical_triad"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "121/2000",
+              "statuses": [
+                "VERIFIED"
+              ]
+            }
+          ],
+          "gt_id": "GT-12",
+          "hit_at_10": false,
+          "hit_at_5": false,
+          "kind": "cross_org_exact",
+          "query_id": "continuum:pulsed_wave_tr_asymmetry",
+          "rank": null,
+          "target_partners": [
+            "math0:strang_bch_commutator"
+          ],
+          "top_predictions": [
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "venturi-collars:boundary_layer_attachment"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "359/2000",
+              "score_float": 0.1795
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "gravity:kids1000_cosmology_residual"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "1287/10000",
+              "score_float": 0.1287
+            },
+            {
+              "is_borromean": false,
+              "is_cyclic": false,
+              "partners": [
+                "continuum:caelis_spherical_triad"
+              ],
+              "reasons": [
+                "pairwise_lexical_tfidf"
+              ],
+              "score": "121/2000",
+              "score_float": 0.0605
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "corpus_stats": {
+    "num_borromean_3way": 4,
+    "num_cards": 42,
+    "num_cyclic": 3,
+    "num_ground_truth": 12,
+    "num_three_way_or_cyclic": 7,
+    "privacy_leaks": 0
+  },
+  "null_config": {
+    "B": 200,
+    "method": "Degree-Preserving-Maslov-Sneppen-Rewired-Null",
+    "multiple_testing": "Holm-Bonferroni",
+    "reference_arm": "Braid-v0.1",
+    "seed": 20261211
+  },
+  "payload_sha256": "254b1794827d5edb4aae37664e3184b310129ae3bdb3221aa6633e1f7ed0733b",
+  "rewired_null": {
+    "ge_counts": {
+      "Borromean-3Way-Recall@10": 0,
+      "MRR": 0,
+      "Obstruction-Cancellation-Precision": 0,
+      "Recall@10": 0,
+      "Recall@5": 0
+    },
+    "holm_p_exact": {
+      "Borromean-3Way-Recall@10": "5/201",
+      "MRR": "5/201",
+      "Obstruction-Cancellation-Precision": "5/201",
+      "Recall@10": "5/201",
+      "Recall@5": "5/201"
+    },
+    "holm_p_float": {
+      "Borromean-3Way-Recall@10": 0.024876,
+      "MRR": 0.024876,
+      "Obstruction-Cancellation-Precision": 0.024876,
+      "Recall@10": 0.024876,
+      "Recall@5": 0.024876
+    },
+    "mean_exact": {
+      "Borromean-3Way-Recall@10": "2/125",
+      "MRR": "214507/6048000",
+      "Obstruction-Cancellation-Precision": "2912867/171171000",
+      "Recall@10": "79/800",
+      "Recall@5": "13/240"
+    },
+    "mean_float": {
+      "Borromean-3Way-Recall@10": 0.016,
+      "MRR": 0.0355,
+      "Obstruction-Cancellation-Precision": 0.017,
+      "Recall@10": 0.0988,
+      "Recall@5": 0.0542
+    },
+    "raw_p_exact": {
+      "Borromean-3Way-Recall@10": "1/201",
+      "MRR": "1/201",
+      "Obstruction-Cancellation-Precision": "1/201",
+      "Recall@10": "1/201",
+      "Recall@5": "1/201"
+    },
+    "raw_p_float": {
+      "Borromean-3Way-Recall@10": 0.004975,
+      "MRR": 0.004975,
+      "Obstruction-Cancellation-Precision": 0.004975,
+      "Recall@10": 0.004975,
+      "Recall@5": 0.004975
+    }
+  },
+  "schema": "braid.temporal_benchmark.v1"
+}

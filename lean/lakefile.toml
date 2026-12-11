@@ -1,0 +1,7 @@
+name = "BraidCore"
+version = "0.1.0"
+defaultTargets = ["BraidCore"]
+
+[[lean_lib]]
+name = "BraidCore"
+moreLeanArgs = ["-DwarningAsError=true"]
