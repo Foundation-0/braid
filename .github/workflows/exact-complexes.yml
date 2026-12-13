@@ -1,0 +1,40 @@
+name: Exact Complexes CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'exact_complexes/**'
+      - '.github/workflows/exact-complexes.yml'
+  pull_request:
+    paths:
+      - 'exact_complexes/**'
+      - '.github/workflows/exact-complexes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-complexes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Check compiler and interpreter versions
+        run: |
+          gcc --version
+          python3 --version
+      - name: Run exact_complexes/check.sh (SHA256SUMS, C11 -O3, ASan/UBSan, isolated Python modes)
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: ./exact_complexes/check.sh
