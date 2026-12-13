@@ -15,6 +15,15 @@ from typing import Any, Mapping, Sequence
 
 VALID_STATUSES: frozenset[str] = frozenset({"VERIFIED", "PARTIAL", "FALSIFIED", "GAP"})
 
+VALID_PROVENANCE_KINDS: frozenset[str] = frozenset({
+    "curated_fixture",
+    "live_workspace_digest",
+    "git_commit",
+})
+
+_HEX_DIGEST_RE = re.compile(r"^[0-9a-f]{16,64}$")
+_GIT_COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
+
 VALID_CARRIERS: frozenset[str] = frozenset({
     "signed_vector",
     "integer_lattice",
@@ -107,7 +116,9 @@ class OperatorCard:
     obstructions: dict[str, Fraction] = field(default_factory=dict)
     cancellations: dict[str, Fraction] = field(default_factory=dict)
     channel_types: dict[str, str] = field(default_factory=dict)
+    provenance_kind: str = "curated_fixture"
     provenance_sha: str = ""
+    fixture_tag: str = ""
     status: str = "VERIFIED"
     citations: tuple[str, ...] = field(default_factory=tuple)
     lexical_terms: tuple[str, ...] = field(default_factory=tuple)
@@ -117,6 +128,26 @@ class OperatorCard:
             raise ValueError("OperatorCard requires non-empty id and repo")
         if self.status not in VALID_STATUSES:
             raise ValueError(f"Invalid card status {self.status!r}; expected one of {sorted(VALID_STATUSES)}")
+        if self.provenance_kind not in VALID_PROVENANCE_KINDS:
+            raise ValueError(
+                f"Invalid provenance_kind {self.provenance_kind!r}; expected one of {sorted(VALID_PROVENANCE_KINDS)}"
+            )
+        if self.provenance_kind == "curated_fixture":
+            if self.provenance_sha:
+                raise ValueError(
+                    "curated_fixture cards must leave provenance_sha empty; "
+                    "use fixture_tag for non-resolvable fixture labels"
+                )
+        elif self.provenance_kind == "live_workspace_digest":
+            if not _HEX_DIGEST_RE.match(self.provenance_sha):
+                raise ValueError(
+                    f"live_workspace_digest requires a lowercase hex digest (16-64 chars), got {self.provenance_sha!r}"
+                )
+        elif self.provenance_kind == "git_commit":
+            if not _GIT_COMMIT_RE.match(self.provenance_sha):
+                raise ValueError(
+                    f"git_commit requires a 40-char lowercase hex commit SHA, got {self.provenance_sha!r}"
+                )
         if isinstance(self.timestamp_order, bool) or not isinstance(self.timestamp_order, int):
             raise TypeError("timestamp_order must be an int")
         for ch, val in self.obstructions.items():
@@ -136,6 +167,9 @@ class OperatorCard:
             self.pillar,
             self.title,
             self.scaling_law,
+            self.provenance_kind,
+            self.provenance_sha,
+            self.fixture_tag,
             *self.bare_primitives,
             *self.invariants,
             *self.citations,
@@ -159,7 +193,9 @@ class OperatorCard:
             "obstructions": {k: format_fraction(v) for k, v in sorted(self.obstructions.items())},
             "cancellations": {k: format_fraction(v) for k, v in sorted(self.cancellations.items())},
             "channel_types": dict(sorted(self.channel_types.items())),
+            "provenance_kind": self.provenance_kind,
             "provenance_sha": self.provenance_sha,
+            "fixture_tag": self.fixture_tag,
             "status": self.status,
             "citations": list(self.citations),
             "lexical_terms": list(self.lexical_terms),
@@ -184,7 +220,9 @@ class OperatorCard:
             obstructions={str(k): parse_fraction(v) for k, v in dict(data.get("obstructions", {})).items()},
             cancellations={str(k): parse_fraction(v) for k, v in dict(data.get("cancellations", {})).items()},
             channel_types={str(k): str(v) for k, v in dict(data.get("channel_types", {})).items()},
+            provenance_kind=str(data.get("provenance_kind", "curated_fixture")),
             provenance_sha=str(data.get("provenance_sha", "")),
+            fixture_tag=str(data.get("fixture_tag", "")),
             status=str(data.get("status", "VERIFIED")),
             citations=tuple(str(x) for x in data.get("citations", ())),
             lexical_terms=tuple(str(x) for x in data.get("lexical_terms", ())),

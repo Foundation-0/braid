@@ -11,7 +11,7 @@ from pathlib import Path
 import sys
 from typing import Any, Sequence
 
-from braid.bench import run_temporal_benchmark
+from braid.bench import DEFAULT_BENCHMARK_ARMS, run_temporal_benchmark
 from braid.hypergraph import BraidEngine
 from braid.ingestor import build_public_portfolio_corpus, ingest_local_workspace
 from braid.schema import format_fraction
@@ -127,8 +127,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_disc.add_argument("--sqlite", type=Path, default=None)
     p_disc.add_argument("--portals", type=Path, default=None)
 
-    p_bench = sub.add_parser("bench", help="Run adversarial temporal leave-future-out benchmark")
-    p_bench.add_argument("--arms", nargs="+", default=["DAG-Citation", "Pairwise-Lexical-RAG", "Braid-v0.1", "Braid-v0.2"])
+    p_bench = sub.add_parser("bench", help="Run curated-fixture leave-future-out replay benchmark")
+    p_bench.add_argument("--arms", nargs="+", default=list(DEFAULT_BENCHMARK_ARMS))
     p_bench.add_argument("--null-b", type=int, default=200)
     p_bench.add_argument("--seed", type=int, default=20261211)
     p_bench.add_argument("--reference-arm", default="Braid-v0.2")

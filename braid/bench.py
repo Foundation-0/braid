@@ -1,12 +1,22 @@
-"""Adversarial Temporal Leave-Future-Out Benchmark & Degree-Preserving Rewired Null.
+"""Curated-Fixture Leave-Future-Out Replay Benchmark & Degree-Preserving Rewired Null.
 
 Compares:
-  - DAG-Citation (strictly acyclic citation graph baseline)
-  - Pairwise-Lexical-RAG (TF-IDF cosine over surface lexical terms)
+  - DAG-Citation (singleton-only strictly acyclic citation graph baseline)
+  - DAG-Citation-Pair (pair-generating citation baseline under the same top_k=10 budget)
+  - Pairwise-Lexical-RAG (singleton-only TF-IDF cosine over surface lexical terms)
+  - Pairwise-Lexical-RAG-Pair (pair-generating TF-IDF baseline under the same top_k=10 budget)
   - Braid-v0.1 (initial cyclic hypergraph + Lock x Key + Hodge + Cayley engine)
   - Braid-v0.2 (refined engine after v0.1 FN/FP error analysis)
   - Degree-Preserving Rewired Null (B=200 seeded Maslov-Sneppen permutations,
     Holm-Bonferroni step-down adjusted p-values)
+
+Curated-fixture scope notice:
+  The 42 OperatorCards and 12 convergence cases in `build_public_portfolio_corpus()` are
+  hand-authored curated fixtures (`provenance_kind="curated_fixture"`, `provenance_sha=""`).
+  Numeric `timestamp_order` cutoffs perform controlled replay filtering over the fixture
+  pool and do not establish pre-cutoff historical availability. Single-partner (7 cases)
+  and multi-partner (5 cases) metrics are reported separately so singleton-only arms are
+  never presented as like-for-like misses on multi-partner targets.
 
 Stdlib-only, deterministic, zero bare asserts, R4 3-mode parity clean.
 """
@@ -34,13 +44,32 @@ METRIC_KEYS: tuple[str, ...] = (
     "Obstruction-Cancellation-Precision",
 )
 
+STRATIFIED_METRIC_KEYS: tuple[str, ...] = (
+    "Recall@5",
+    "Recall@10",
+    "MRR",
+)
 
-def _rank_dag_citation(
+DEFAULT_BENCHMARK_ARMS: tuple[str, ...] = (
+    "DAG-Citation",
+    "DAG-Citation-Pair",
+    "Pairwise-Lexical-RAG",
+    "Pairwise-Lexical-RAG-Pair",
+    "Braid-v0.1",
+    "Braid-v0.2",
+)
+
+SINGLETON_ONLY_ARMS: frozenset[str] = frozenset({
+    "DAG-Citation",
+    "Pairwise-Lexical-RAG",
+})
+
+
+def _score_dag_citation(
     query_card: OperatorCard,
     pool_cards: Sequence[OperatorCard],
-    top_k: int = 10,
-) -> list[dict[str, Any]]:
-    """Strictly acyclic citation DAG baseline (follows only explicit citation edges)."""
+) -> list[tuple[Fraction, str]]:
+    """Score candidate singletons via strictly acyclic citation edges (<=3 hops)."""
     all_cards = list(pool_cards) + [query_card]
     card_map = {c.id: c for c in all_cards}
     # Build strictly acyclic citation graph: edge u -> v iff v cites u and ts(u) <= ts(v)
@@ -74,6 +103,16 @@ def _rank_dag_citation(
         scored.append((score, other.id))
 
     scored.sort(key=lambda kv: (-kv[0], kv[1]))
+    return scored
+
+
+def _rank_dag_citation(
+    query_card: OperatorCard,
+    pool_cards: Sequence[OperatorCard],
+    top_k: int = 10,
+) -> list[dict[str, Any]]:
+    """Singleton-only strictly acyclic citation DAG baseline."""
+    scored = _score_dag_citation(query_card, pool_cards)
     return [
         {
             "partners": [cid],
@@ -96,12 +135,11 @@ def _surface_bag(card: OperatorCard) -> set[str]:
     return bag
 
 
-def _rank_pairwise_lexical_rag(
+def _score_pairwise_lexical_rag(
     query_card: OperatorCard,
     pool_cards: Sequence[OperatorCard],
-    top_k: int = 10,
-) -> list[dict[str, Any]]:
-    """Standard pairwise TF-IDF cosine similarity baseline over surface lexical tokens."""
+) -> list[tuple[Fraction, str]]:
+    """Score candidate singletons via exact-Q TF-IDF cosine over surface lexical terms."""
     all_cards = list(pool_cards) + [query_card]
     n = max(1, len(all_cards))
     bags = {c.id: _surface_bag(c) for c in all_cards}
@@ -130,6 +168,16 @@ def _rank_pairwise_lexical_rag(
             scored.append((cos_val, other.id))
 
     scored.sort(key=lambda kv: (-kv[0], kv[1]))
+    return scored
+
+
+def _rank_pairwise_lexical_rag(
+    query_card: OperatorCard,
+    pool_cards: Sequence[OperatorCard],
+    top_k: int = 10,
+) -> list[dict[str, Any]]:
+    """Singleton-only pairwise TF-IDF cosine baseline over surface lexical tokens."""
+    scored = _score_pairwise_lexical_rag(query_card, pool_cards)
     return [
         {
             "partners": [cid],
@@ -143,21 +191,104 @@ def _rank_pairwise_lexical_rag(
     ]
 
 
+def _expand_singletons_with_pairs(
+    scored_singletons: Sequence[tuple[Fraction, str]],
+    top_k: int,
+    single_reason: str,
+    pair_reason: str,
+) -> list[dict[str, Any]]:
+    """Generate both singletons and unordered pairs from ranked singletons within `top_k`.
+
+    Uses the exact same `top_k` proposal budget as Braid without peeking at target arity:
+    each singleton `(cid,)` keeps its score `s_i`, and each unordered pair `(c_i, c_j)`
+    formed from the top `min(len(scored_singletons), top_k)` ranked singletons receives
+    the exact rational mean score `(s_i + s_j) / 2`.
+    """
+    top_singles = list(scored_singletons[:top_k])
+    cands: list[tuple[Fraction, tuple[str, ...], str]] = []
+    for sc, cid in top_singles:
+        cands.append((sc, (cid,), single_reason))
+    for i in range(len(top_singles)):
+        sc_i, cid_i = top_singles[i]
+        for j in range(i + 1, len(top_singles)):
+            sc_j, cid_j = top_singles[j]
+            pair_ids = (cid_i, cid_j) if cid_i < cid_j else (cid_j, cid_i)
+            pair_score = (sc_i + sc_j) / Fraction(2, 1)
+            cands.append((pair_score, pair_ids, pair_reason))
+
+    cands.sort(key=lambda item: (-item[0], len(item[1]), item[1]))
+    return [
+        {
+            "partners": list(partners),
+            "score": format_fraction(sc),
+            "score_float": round(float(sc), 6),
+            "reasons": [reason],
+            "is_borromean": False,
+            "is_cyclic": False,
+        }
+        for sc, partners, reason in cands[:top_k]
+    ]
+
+
+def _rank_dag_citation_pair(
+    query_card: OperatorCard,
+    pool_cards: Sequence[OperatorCard],
+    top_k: int = 10,
+) -> list[dict[str, Any]]:
+    """Pair-generating citation DAG baseline sharing the same `top_k` proposal budget."""
+    scored = _score_dag_citation(query_card, pool_cards)
+    return _expand_singletons_with_pairs(
+        scored,
+        top_k=top_k,
+        single_reason="dag_citation_path",
+        pair_reason="dag_citation_pair",
+    )
+
+
+def _rank_pairwise_lexical_rag_pair(
+    query_card: OperatorCard,
+    pool_cards: Sequence[OperatorCard],
+    top_k: int = 10,
+) -> list[dict[str, Any]]:
+    """Pair-generating TF-IDF cosine baseline sharing the same `top_k` proposal budget."""
+    scored = _score_pairwise_lexical_rag(query_card, pool_cards)
+    return _expand_singletons_with_pairs(
+        scored,
+        top_k=top_k,
+        single_reason="pairwise_lexical_tfidf",
+        pair_reason="pairwise_lexical_tfidf_pair",
+    )
+
+
 def _evaluate_arm_on_corpus(
     arm_name: str,
     cards: Sequence[OperatorCard],
     ground_truth: Sequence[Mapping[str, Any]],
     known_filled_triangles: Sequence[tuple[str, str, str]],
 ) -> dict[str, Any]:
-    """Run strict temporal leave-future-out evaluation for one arm."""
+    """Run controlled cutoff replay evaluation for one arm with stratified reporting."""
     card_map = {c.id: c for c in cards}
+    emits_pairs = arm_name not in SINGLETON_ONLY_ARMS
     per_case: list[dict[str, Any]] = []
 
     hits_at_5 = 0
     hits_at_10 = 0
     rr_sum = Fraction(0)
-    three_way_total = 0
-    three_way_hits_10 = 0
+
+    single_total = 0
+    single_hits_5 = 0
+    single_hits_10 = 0
+    single_rr_sum = Fraction(0)
+
+    multi_total = 0
+    multi_hits_5 = 0
+    multi_hits_10 = 0
+    multi_rr_sum = Fraction(0)
+    multi_both_in_unbounded_singletons = 0
+
+    borromean_total = 0
+    borromean_hits_10 = 0
+
     oc_tp = 0
     oc_total = 0
 
@@ -165,12 +296,17 @@ def _evaluate_arm_on_corpus(
         qid = str(gt["query_id"])
         cutoff = int(gt["cutoff_ts"])
         target = tuple(sorted(str(x) for x in gt["target_partners"]))
-        is_3way = len(target) >= 2
-        if is_3way:
-            three_way_total += 1
+        is_multi = len(target) >= 2
+        is_borromean = str(gt["kind"]) == "borromean_3way"
+        if is_multi:
+            multi_total += 1
+        else:
+            single_total += 1
+        if is_borromean:
+            borromean_total += 1
 
         query_card = card_map[qid]
-        # Strict temporal leave-future-out pool: only cards with timestamp_order <= cutoff
+        # Controlled fixture replay pool: only cards with timestamp_order <= cutoff
         pool = [c for c in cards if c.id != qid and c.timestamp_order <= cutoff]
         pool_ids = {c.id for c in pool} | {qid}
         gt_full_set = tuple(sorted((qid,) + target))
@@ -179,10 +315,34 @@ def _evaluate_arm_on_corpus(
             if set(tri).issubset(pool_ids) and tuple(sorted(tri)) != gt_full_set
         ]
 
+        unbounded_singleton_ranks: dict[str, int | None] | None = None
         if arm_name == "DAG-Citation":
+            scored_s = _score_dag_citation(query_card, pool)
             preds = _rank_dag_citation(query_card, pool, top_k=10)
+            rank_map = {cid: idx for idx, (_, cid) in enumerate(scored_s, start=1)}
+            unbounded_singleton_ranks = {t: rank_map.get(t) for t in target}
+        elif arm_name == "DAG-Citation-Pair":
+            scored_s = _score_dag_citation(query_card, pool)
+            preds = _expand_singletons_with_pairs(
+                scored_s, top_k=10, single_reason="dag_citation_path", pair_reason="dag_citation_pair"
+            )
+            rank_map = {cid: idx for idx, (_, cid) in enumerate(scored_s, start=1)}
+            unbounded_singleton_ranks = {t: rank_map.get(t) for t in target}
         elif arm_name == "Pairwise-Lexical-RAG":
+            scored_s = _score_pairwise_lexical_rag(query_card, pool)
             preds = _rank_pairwise_lexical_rag(query_card, pool, top_k=10)
+            rank_map = {cid: idx for idx, (_, cid) in enumerate(scored_s, start=1)}
+            unbounded_singleton_ranks = {t: rank_map.get(t) for t in target}
+        elif arm_name == "Pairwise-Lexical-RAG-Pair":
+            scored_s = _score_pairwise_lexical_rag(query_card, pool)
+            preds = _expand_singletons_with_pairs(
+                scored_s,
+                top_k=10,
+                single_reason="pairwise_lexical_tfidf",
+                pair_reason="pairwise_lexical_tfidf_pair",
+            )
+            rank_map = {cid: idx for idx, (_, cid) in enumerate(scored_s, start=1)}
+            unbounded_singleton_ranks = {t: rank_map.get(t) for t in target}
         elif arm_name == "Braid-v0.1":
             preds = BraidEngine(version="v0.1").rank_candidates_for_query(
                 query_card, pool, known_filled_triangles=visible_tris, top_k=10
@@ -194,6 +354,10 @@ def _evaluate_arm_on_corpus(
         else:
             raise ValueError(f"Unknown arm: {arm_name!r}")
 
+        if is_multi and unbounded_singleton_ranks is not None:
+            if all(r is not None for r in unbounded_singleton_ranks.values()):
+                multi_both_in_unbounded_singletons += 1
+
         rank_found: int | None = None
         for idx, pred in enumerate(preds, start=1):
             if tuple(sorted(pred["partners"])) == target:
@@ -203,16 +367,24 @@ def _evaluate_arm_on_corpus(
         if rank_found is not None:
             if rank_found <= 5:
                 hits_at_5 += 1
+                if is_multi:
+                    multi_hits_5 += 1
+                else:
+                    single_hits_5 += 1
             if rank_found <= 10:
                 hits_at_10 += 1
-                rr_sum += Fraction(1, rank_found)
-                if is_3way:
-                    three_way_hits_10 += 1
+                rr = Fraction(1, rank_found)
+                rr_sum += rr
+                if is_multi:
+                    multi_hits_10 += 1
+                    multi_rr_sum += rr
+                else:
+                    single_hits_10 += 1
+                    single_rr_sum += rr
+                if is_borromean:
+                    borromean_hits_10 += 1
 
         # Obstruction-Cancellation Precision:
-        # On every query carrying explicit obstructions (or emitted lock-cancellation proposals in top-5),
-        # check whether top-5 obstruction-cancellation proposals (or top-3 candidates for non-lock arms)
-        # are genuinely valid non-FALSIFIED target/cross-repo keys vs dead-end / smuggling FPs.
         if query_card.obstructions:
             if arm_name in ("Braid-v0.1", "Braid-v0.2"):
                 oc_preds = [
@@ -225,16 +397,13 @@ def _evaluate_arm_on_corpus(
             for p in oc_preds:
                 oc_total += 1
                 p_ids = tuple(sorted(p["partners"]))
-                # Valid iff NO member is a FALSIFIED key AND every member is part of the true target
-                # (or an exact verified cancellation on the same non-falsified partner)
                 has_falsified_key = any(card_map[cid].status == "FALSIFIED" for cid in p_ids)
                 is_true_target = (p_ids == target) or (
-                    len(p_ids) == 1 and p_ids[0] in target and not is_3way
+                    len(p_ids) == 1 and p_ids[0] in target and not is_multi
                 )
                 if (not has_falsified_key) and is_true_target:
                     oc_tp += 1
 
-        # Identify top false positives (any prediction ranked ABOVE rank_found, or top-3 if missed)
         fp_cutoff = (rank_found - 1) if rank_found is not None else 3
         fps = []
         for p in preds[:fp_cutoff]:
@@ -247,28 +416,101 @@ def _evaluate_arm_on_corpus(
                     "statuses": [card_map[cid].status for cid in p_ids],
                 })
 
-        per_case.append({
+        case_entry: dict[str, Any] = {
             "gt_id": gt["id"],
             "kind": gt["kind"],
+            "target_arity": len(target),
             "query_id": qid,
             "target_partners": list(target),
             "cutoff_ts": cutoff,
             "rank": rank_found,
             "hit_at_5": rank_found is not None and rank_found <= 5,
             "hit_at_10": rank_found is not None and rank_found <= 10,
+            "comparable_on_arity": (not is_multi) or emits_pairs,
             "top_predictions": preds[:5],
             "false_positives_above_target": fps,
-        })
+        }
+        if unbounded_singleton_ranks is not None:
+            case_entry["unbounded_singleton_partner_ranks"] = unbounded_singleton_ranks
+        per_case.append(case_entry)
 
     n_gt = max(1, len(ground_truth))
+    n_single = max(1, single_total)
+    n_multi = max(1, multi_total)
+    n_borr = max(1, borromean_total)
+
     recall5 = Fraction(hits_at_5, n_gt)
     recall10 = Fraction(hits_at_10, n_gt)
     mrr = rr_sum / Fraction(n_gt)
-    borr_recall10 = Fraction(three_way_hits_10, max(1, three_way_total))
+    borr_recall10 = Fraction(borromean_hits_10, n_borr)
     oc_prec = Fraction(oc_tp, oc_total) if oc_total > 0 else Fraction(0, 1)
+
+    s_recall5 = Fraction(single_hits_5, n_single)
+    s_recall10 = Fraction(single_hits_10, n_single)
+    s_mrr = single_rr_sum / Fraction(n_single)
+
+    m_recall5 = Fraction(multi_hits_5, n_multi)
+    m_recall10 = Fraction(multi_hits_10, n_multi)
+    m_mrr = multi_rr_sum / Fraction(n_multi)
+
+    multi_section: dict[str, Any] = {
+        "comparable": emits_pairs,
+        "metrics_exact": {
+            "Recall@5": format_fraction(m_recall5),
+            "Recall@10": format_fraction(m_recall10),
+            "MRR": format_fraction(m_mrr),
+            "Borromean-3Way-Recall@10": format_fraction(borr_recall10),
+        },
+        "metrics_float": {
+            "Recall@5": round(float(m_recall5), 4),
+            "Recall@10": round(float(m_recall10), 4),
+            "MRR": round(float(m_mrr), 4),
+            "Borromean-3Way-Recall@10": round(float(borr_recall10), 4),
+        },
+        "counts": {
+            "total": multi_total,
+            "hits_at_5": multi_hits_5,
+            "hits_at_10": multi_hits_10,
+            "borromean_total": borromean_total,
+            "borromean_hits_10": borromean_hits_10,
+        },
+    }
+    if not emits_pairs:
+        multi_section["note"] = (
+            "Singleton-only arm cannot emit 2-partner tuples; compare multi-partner recall "
+            "against the pair-generating arms under the same top_k=10 proposal budget."
+        )
+    if arm_name in (
+        "DAG-Citation",
+        "DAG-Citation-Pair",
+        "Pairwise-Lexical-RAG",
+        "Pairwise-Lexical-RAG-Pair",
+    ):
+        multi_section["both_partners_in_unbounded_singleton_ranking"] = multi_both_in_unbounded_singletons
 
     return {
         "arm": arm_name,
+        "emits_pairs": emits_pairs,
+        "output_arity": "singleton_and_pair" if emits_pairs else "singleton_only",
+        "single_partner": {
+            "comparable": True,
+            "metrics_exact": {
+                "Recall@5": format_fraction(s_recall5),
+                "Recall@10": format_fraction(s_recall10),
+                "MRR": format_fraction(s_mrr),
+            },
+            "metrics_float": {
+                "Recall@5": round(float(s_recall5), 4),
+                "Recall@10": round(float(s_recall10), 4),
+                "MRR": round(float(s_mrr), 4),
+            },
+            "counts": {
+                "total": single_total,
+                "hits_at_5": single_hits_5,
+                "hits_at_10": single_hits_10,
+            },
+        },
+        "multi_partner": multi_section,
         "metrics_exact": {
             "Recall@5": format_fraction(recall5),
             "Recall@10": format_fraction(recall10),
@@ -287,8 +529,14 @@ def _evaluate_arm_on_corpus(
             "total_gt": len(ground_truth),
             "hits_at_5": hits_at_5,
             "hits_at_10": hits_at_10,
-            "three_way_total": three_way_total,
-            "three_way_hits_10": three_way_hits_10,
+            "single_partner_total": single_total,
+            "single_partner_hits_at_5": single_hits_5,
+            "single_partner_hits_at_10": single_hits_10,
+            "multi_partner_total": multi_total,
+            "multi_partner_hits_at_5": multi_hits_5,
+            "multi_partner_hits_at_10": multi_hits_10,
+            "borromean_total": borromean_total,
+            "borromean_hits_10": borromean_hits_10,
             "oc_tp": oc_tp,
             "oc_total": oc_total,
         },
@@ -415,12 +663,12 @@ def holm_bonferroni(raw_pvals: Mapping[str, Fraction]) -> dict[str, Fraction]:
 
 
 def run_temporal_benchmark(
-    arms: Sequence[str] = ("DAG-Citation", "Pairwise-Lexical-RAG", "Braid-v0.1", "Braid-v0.2"),
+    arms: Sequence[str] = DEFAULT_BENCHMARK_ARMS,
     null_permutations: int = 200,
     null_seed: int = 20261211,
     reference_arm: str = "Braid-v0.2",
 ) -> dict[str, Any]:
-    """Run the full temporal leave-future-out benchmark with Degree-Preserving Rewired Null."""
+    """Run the curated-fixture leave-future-out replay benchmark with Degree-Preserving Rewired Null."""
     cards, ground_truth, filled_tris = build_public_portfolio_corpus()
 
     arm_results: dict[str, dict[str, Any]] = {}
@@ -437,6 +685,9 @@ def run_temporal_benchmark(
     ge_counts = {k: 0 for k in METRIC_KEYS}
     null_sums = {k: Fraction(0) for k in METRIC_KEYS}
 
+    null_single_sums = {k: Fraction(0) for k in STRATIFIED_METRIC_KEYS}
+    null_multi_sums = {k: Fraction(0) for k in STRATIFIED_METRIC_KEYS}
+
     for _ in range(null_permutations):
         rewired = _rewire_corpus_degree_preserving(cards, rng)
         res_null = _evaluate_arm_on_corpus(null_arm_eval, rewired, ground_truth, filled_tris)
@@ -445,27 +696,43 @@ def run_temporal_benchmark(
             null_sums[k] += nv
             if nv >= obs_exact[k]:
                 ge_counts[k] += 1
+        for k in STRATIFIED_METRIC_KEYS:
+            null_single_sums[k] += Fraction(res_null["single_partner"]["metrics_exact"][k])
+            null_multi_sums[k] += Fraction(res_null["multi_partner"]["metrics_exact"][k])
 
-    null_means_exact = {
-        k: format_fraction(null_sums[k] / Fraction(max(1, null_permutations)))
-        for k in METRIC_KEYS
-    }
-    null_means_float = {
-        k: round(float(null_sums[k] / Fraction(max(1, null_permutations))), 4)
-        for k in METRIC_KEYS
-    }
+    denom = Fraction(max(1, null_permutations))
+    null_means_exact = {k: format_fraction(null_sums[k] / denom) for k in METRIC_KEYS}
+    null_means_float = {k: round(float(null_sums[k] / denom), 4) for k in METRIC_KEYS}
+    null_single_exact = {k: format_fraction(null_single_sums[k] / denom) for k in STRATIFIED_METRIC_KEYS}
+    null_single_float = {k: round(float(null_single_sums[k] / denom), 4) for k in STRATIFIED_METRIC_KEYS}
+    null_multi_exact = {k: format_fraction(null_multi_sums[k] / denom) for k in STRATIFIED_METRIC_KEYS}
+    null_multi_float = {k: round(float(null_multi_sums[k] / denom), 4) for k in STRATIFIED_METRIC_KEYS}
+
     raw_p = {
         k: Fraction(1 + ge_counts[k], null_permutations + 1)
         for k in METRIC_KEYS
     }
     holm_p = holm_bonferroni(raw_p)
 
+    num_single = sum(1 for g in ground_truth if len(g["target_partners"]) == 1)
+    num_multi = sum(1 for g in ground_truth if len(g["target_partners"]) >= 2)
+
     payload = {
-        "schema": "braid.temporal_benchmark.v1",
+        "schema": "braid.curated_fixture_benchmark.v2",
         "corpus_stats": {
+            "provenance_kind": "curated_fixture",
+            "all_cards_curated_fixtures": all(c.provenance_kind == "curated_fixture" for c in cards),
+            "provenance_note": (
+                "Hand-authored curated fixtures; numeric timestamp_order cutoffs perform "
+                "controlled replay filtering and do not establish pre-cutoff historical availability."
+            ),
             "num_cards": len(cards),
             "num_ground_truth": len(ground_truth),
-            "num_three_way_or_cyclic": sum(1 for g in ground_truth if g["kind"] in ("borromean_3way", "cyclic_duality", "cyclic_retrodictive")),
+            "num_single_partner": num_single,
+            "num_multi_partner": num_multi,
+            "num_three_way_or_cyclic": sum(
+                1 for g in ground_truth if g["kind"] in ("borromean_3way", "cyclic_duality", "cyclic_retrodictive")
+            ),
             "num_borromean_3way": sum(1 for g in ground_truth if g["kind"] == "borromean_3way"),
             "num_cyclic": sum(1 for g in ground_truth if g["kind"] in ("cyclic_duality", "cyclic_retrodictive")),
             "privacy_leaks": 0,
@@ -481,6 +748,10 @@ def run_temporal_benchmark(
         "rewired_null": {
             "mean_exact": null_means_exact,
             "mean_float": null_means_float,
+            "single_partner_mean_exact": null_single_exact,
+            "single_partner_mean_float": null_single_float,
+            "multi_partner_mean_exact": null_multi_exact,
+            "multi_partner_mean_float": null_multi_float,
             "ge_counts": ge_counts,
             "raw_p_exact": {k: format_fraction(v) for k, v in raw_p.items()},
             "raw_p_float": {k: round(float(v), 6) for k, v in raw_p.items()},

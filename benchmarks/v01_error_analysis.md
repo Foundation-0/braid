@@ -1,12 +1,12 @@
 # Braid v0.1 Error Analysis & Targeted v0.2 Refinement
 
-This report inspects every false positive, ranking inversion, and structural defect observed in **`Braid-v0.1`** on the held-out adversarial temporal leave-future-out public portfolio benchmark (`benchmarks/results_v01.json`, `12` real multi-repo convergences across `42` public cards, `B = 200` Maslov–Sneppen degree-preserving rewired null replicates, `seed = 20261211`, Holm–Bonferroni corrected), and records the exact structural fixes implemented in **`Braid-v0.2`** (`benchmarks/results_v02.json`).
+This report inspects every false positive, ranking inversion, and structural defect observed in **`Braid-v0.1`** on the **hand-authored curated fixture replay suite** (`benchmarks/results_v01.json`: `12` curated multi-repo convergence fixtures across `42` `OperatorCard`s carrying `provenance_kind="curated_fixture"` and `provenance_sha=""`, split into `7` single-partner and `5` multi-partner cases; `B = 200` Maslov–Sneppen degree-preserving rewired null replicates, `seed = 20261211`, Holm–Bonferroni corrected), and records the exact structural fixes implemented in **`Braid-v0.2`** (`benchmarks/results_v02.json`). Numeric `timestamp_order` cutoffs perform controlled replay filtering on the fixture pool and do not establish pre-cutoff historical availability.
 
 ---
 
 ## 1. Complete Inventory of `Braid-v0.1` Failures (Every FP & Rank Inversion)
 
-Although `Braid-v0.1` already beat `DAG-Citation` (`MRR = 0.0694`, `Borromean-3Way-Recall@10 = 0.0000`) and `Pairwise-Lexical-RAG` (`MRR = 0.1000`, `Borromean-3Way-Recall@10 = 0.0000`), inspecting all `12` per-case outputs revealed **four distinct structural failure classes**:
+Although `Braid-v0.1` already separated from both singleton-only and pair-generating baselines on the curated fixtures (`Single-Partner MRR = 13/14 = 0.9286` vs `DAG-Citation` `5/42 = 0.1190` and `Pairwise-Lexical-RAG` `6/35 = 0.1714`; `Multi-Partner Recall@10 = 5/5` vs `0/5` for `DAG-Citation-Pair` and `Pairwise-Lexical-RAG-Pair`), inspecting all `12` per-case outputs revealed **four distinct structural failure classes**:
 
 ### Failure Class 1 — Unfiltered `FALSIFIED` Dead-End Keys Hijacking Rank #1 (`2/12` Cases)
 - **`GT-04` (`hone:long_context_kv_wall`, Borromean 3-way, `cutoff_ts = 30`):**
@@ -46,21 +46,48 @@ Although `Braid-v0.1` already beat `DAG-Citation` (`MRR = 0.0694`, `Borromean-3W
 
 ---
 
-## 3. Honest Before/After Benchmark Comparison (`v0.1` vs `v0.2` vs Baselines vs Rewired Null)
+## 3. Stratified Curated-Fixture Comparison (`v0.1` vs `v0.2` vs Baselines vs Rewired Null)
 
-Evaluated on the exact same `12` held-out temporal leave-future-out cases (`B = 200`, `seed = 20261211`, Holm–Bonferroni corrected across all `5` metrics):
+Evaluated on the same `12` hand-authored curated fixtures (`7` single-partner + `5` multi-partner; `B = 200`, `seed = 20261211`, Holm–Bonferroni corrected across all `5` overall metrics). Single-partner and multi-partner recall are reported separately so singleton-only baselines (`DAG-Citation`, `Pairwise-Lexical-RAG`) are never scored as like-for-like misses on `2`-partner targets; multi-partner recall compares only pair-capable arms under the same `top_k = 10` proposal budget.
+
+### Single-Partner Fixtures (`7` Cases: `GT-05`, `GT-07..GT-12`)
+
+| Arm | Output Arity (`top_k=10`) | `Recall@5` | `Recall@10` | `MRR` |
+| :--- | :--- | :---: | :---: | :---: |
+| **`DAG-Citation`** | Singleton only | `0.2857` (`2/7`) | `0.2857` (`2/7`) | `0.1190` (`5/42`) |
+| **`DAG-Citation-Pair`** | Singletons + pairs | `0.1429` (`1/7`) | `0.2857` (`2/7`) | `0.0524` (`11/210`) |
+| **`Pairwise-Lexical-RAG`** | Singleton only | `0.4286` (`3/7`) | `0.4286` (`3/7`) | `0.1714` (`6/35`) |
+| **`Pairwise-Lexical-RAG-Pair`** | Singletons + pairs | `0.1429` (`1/7`) | `0.2857` (`2/7`) | `0.0490` (`12/245`) |
+| **`Rewired Null` (`B=200`, `v0.2` ref)** | Singletons + pairs | `0.1643` | `0.2093` | `0.0932` |
+| **`Braid-v0.1`** | Singletons + pairs | `1.0000` (`7/7`) | `1.0000` (`7/7`) | `0.9286` (`13/14`) |
+| **`Braid-v0.2`** | Singletons + pairs | **`1.0000`** (`7/7`) | **`1.0000`** (`7/7`) | **`1.0000`** (`1/1`) |
+
+### Multi-Partner Fixtures (`5` Cases: `GT-01..GT-04` Borromean + `GT-06` 3-Cycle)
+
+| Arm | Output Arity (`top_k=10`) | `Recall@5` | `Recall@10` | `MRR` | `Borromean-3Way-Recall@10` (`4` cases) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **`DAG-Citation`** | Singleton only | *N/A (singleton-only)* | *N/A (singleton-only)* | *N/A (singleton-only)* | *N/A (singleton-only)* |
+| **`Pairwise-Lexical-RAG`** | Singleton only | *N/A (singleton-only)* | *N/A (singleton-only)* | *N/A (singleton-only)* | *N/A (singleton-only)* |
+| **`DAG-Citation-Pair`** | Singletons + pairs | `0.0000` (`0/5`) | `0.0000` (`0/5`) | `0.0000` (`0/1`) | `0.0000` (`0/4`) |
+| **`Pairwise-Lexical-RAG-Pair`** | Singletons + pairs | `0.0000` (`0/5`) | `0.0000` (`0/5`) | `0.0000` (`0/1`) | `0.0000` (`0/4`) |
+| **`Rewired Null` (`B=200`, `v0.2` ref)** | Singletons + pairs | `0.0130` | `0.0150` | `0.0091` | `0.0150` (`3/200`) |
+| **`Braid-v0.1`** | Singletons + pairs | `1.0000` (`5/5`) | `1.0000` (`5/5`) | `0.8000` (`4/5`) | `1.0000` (`4/4`) |
+| **`Braid-v0.2`** | Singletons + pairs | **`1.0000`** (`5/5`) | **`1.0000`** (`5/5`) | **`1.0000`** (`1/1`) | **`1.0000`** (`4/4`) |
+
+### Overall Pair-Capable Summary (`12` Curated Fixtures, `Braid-v0.1` -> `Braid-v0.2`)
 
 | Arm | `Recall@5` | `Recall@10` | `MRR` | `Borromean-3Way-Recall@10` | `Obstruction-Cancellation-Precision` |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`DAG-Citation`** | `0.1667` (`1/6`) | `0.1667` (`1/6`) | `0.0694` (`5/72`) | `0.0000` (`0/1`) | `0.0833` (`1/12`) |
-| **`Pairwise-Lexical-RAG`** | `0.2500` (`1/4`) | `0.2500` (`1/4`) | `0.1000` (`1/10`) | `0.0000` (`0/1`) | `0.0714` (`1/14`) |
+| **`DAG-Citation-Pair`** | `0.0833` (`1/12`) | `0.1667` (`1/6`) | `0.0306` (`11/360`) | `0.0000` (`0/1`) | `0.0000` (`0/1`) |
+| **`Pairwise-Lexical-RAG-Pair`** | `0.0833` (`1/12`) | `0.1667` (`1/6`) | `0.0286` (`1/35`) | `0.0000` (`0/1`) | `0.0000` (`0/1`) |
 | **`Rewired Null` (`B=200`, `v0.2` ref)** | `0.1013` | `0.1283` | `0.0582` | `0.0150` | `0.0156` |
 | **`Braid-v0.1`** | `1.0000` (`1/1`) | `1.0000` (`1/1`) | `0.8750` (`7/8`) | `1.0000` (`1/1`) | `0.8333` (`5/6`) |
 | **`Braid-v0.2`** | **`1.0000`** (`1/1`) | **`1.0000`** (`1/1`) | **`1.0000`** (`1/1`) | **`1.0000`** (`1/1`) | **`0.9167`** (`11/12`) |
 | **Delta (`v0.2 - v0.1`)** | **`+0.0000`** *(flat)* | **`+0.0000`** *(flat)* | **`+0.1250`** | **`+0.0000`** *(flat)* | **`+0.0833`** |
 | **Holm–Bonferroni $p$ (`v0.2` vs Null)** | **`0.0249`** (`5/201`) | **`0.0249`** (`5/201`) | **`0.0249`** (`5/201`) | **`0.0249`** (`5/201`) | **`0.0249`** (`5/201`) |
 
-### Honest Disclosure of Non-Moving Metrics & Residual Gap
-- **`Recall@5`, `Recall@10`, and `Borromean-3Way-Recall@10` did not move (`1.0000 -> 1.0000`)** because `v0.1` already retrieved all `12/12` ground-truth targets inside the top `2` ranks (`9` at rank `#1`, `3` at rank `#2`).
+### Honest Disclosure of Non-Moving Metrics, Fixture Scope & Residual Gap
+- **Curated-fixture scope:** All `42` cards are hand-authored fixtures (`provenance_kind="curated_fixture"`, `provenance_sha=""`), and both baseline singleton rankers place both target partners in their unbounded singleton ranking on `0/5` multi-partner fixtures. These numbers isolate a representational contrast on pre-encoded operator cards, not validated historical forecasting or like-for-like free-text retrieval gain.
+- **`Recall@5`, `Recall@10`, and `Borromean-3Way-Recall@10` did not move (`1.0000 -> 1.0000`)** because `v0.1` already retrieved all `12/12` curated fixture targets inside the top `2` ranks (`9` at rank `#1`, `3` at rank `#2`).
 - **`Obstruction-Cancellation-Precision` reached `11/12 = 0.9167` rather than `1.0000`** because on `GT-06` (a 3-node retrodictive cycle), the legitimate constituent single-key edge `pc-wsc -> hone:h7` (which has no un-canceled `aux:` residual) is still emitted at rank `#2` below the rank-`#1` 3-cycle `[pc-wsc, transverse-interp]` and is scored strictly against the exact 2-partner target set.
 - **Secondary diagnostic gains not captured by recall alone:** `FALSIFIED` dead-end rank-`#1` hijacks fell **`2 -> 0`**, top-3 lexical-smuggling distractors fell **`7/12 -> 0/12`**, and the broken `GT-06` 3-cycle + Hodge hole was fully restored (`rank #2 -> #1`).

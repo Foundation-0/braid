@@ -75,7 +75,7 @@ jobs:
           cmp /tmp/lh_1.json /tmp/lh_3.json
           cat /tmp/lh_1.json
 
-      - name: Verify reproducible temporal benchmark parity against committed v0.2 receipt
+      - name: Verify reproducible curated-fixture benchmark parity against committed v0.2 receipt
         env:
           PYTHONDONTWRITEBYTECODE: "1"
         run: |

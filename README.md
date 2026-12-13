@@ -27,24 +27,43 @@ Every structural claim behind the engine is proved constructively in Pure-`Init`
 | **`BraidCore.HodgeSimplicial`** | `boundary_squared_zero`, `hodge_laplacian_quadform_eq`, `hodge_laplacian_psd_quadform`, `harmonic_cycle_iff`, `hodge_hole_witness_and_fill`, `hodge_filled_kernel_trivial` | Proves $\partial_1 \circ \partial_2 = 0$, $z^\top L_1 z = \|B_1 z\|^2 + \|B_2^\top z\|^2 \ge 0$, harmonic cycle equivalence $z \in \ker L_1 \iff B_1 z = 0 \land B_2^\top z = 0$, non-zero unfilled hole witness $z_{\mathrm{hole}} = (1, 1, 2, 3, -3)$ ($\|z\|^2 = 24 > 0$, energy `0`), and Betti-number drop $\beta_1: 1 \to 0$ once the missing 2-simplex is filled (`energy -> 64`, $\ker L_1^{\mathrm{filled}} = \{0\}$). |
 | **`BraidCore.CayleyMenger`** | `gram3_collinear_zero`, `gram3_orthogonal_eq_cube`, `gram3_synergistic_witness`, `gram3_det_sq_nonneg` | Exact 3-body spherical Gram determinant vanishes identically on pairwise-redundant collinear triples and strictly separates balanced synergistic triangles (`det = 1/2 > 0`). |
 
-## Adversarial Temporal Leave-Future-Out Benchmark (`v0.1 -> v0.2`)
+## Curated-Fixture Replay Benchmark (`v0.1 -> v0.2`)
 
-We benchmarked Braid on `12` real historical multi-repo convergences drawn strictly from public repositories across `Foundation-0`, `Moissanite-Labs`, `siliconcordat`, `aska-physical`, and `Proven-Commons` (including `4` Borromean 3-way convergences, `3` cyclic/mutual-duality loops, and documented `FALSIFIED` dead-end and vocabulary-smuggling controls). At each query's chronological cutoff, future cards and ground-truth edges are strictly withheld, and statistical significance is tested against **`B = 200`** seeded Maslov–Sneppen **Degree-Preserving Rewired Null** corpora (`seed = 20261211`) with exact rational **Holm–Bonferroni** step-down p-values.
+To test the exact-$\mathbb{Q}$ solver and inspect ranking failure modes without external workspace dependencies, `braid/ingestor.py` defines a **hand-authored curated fixture corpus** of `42` `OperatorCard`s and `12` convergence fixtures (`7` single-partner cases: `GT-05`, `GT-07..GT-12`; `5` multi-partner cases: `GT-01..GT-04` Borromean 3-way and `GT-06` 3-node cyclic retrodictive; plus documented `FALSIFIED` dead-end and vocabulary-smuggling controls). Every fixture card sets `provenance_kind="curated_fixture"`, `provenance_sha=""`, and a synthetic `fixture_tag="fixture:..."`. Because obstruction weights, cancellation weights, and complementary `aux:` channels are encoded manually rather than extracted from timestamped historical commits at each cutoff, numeric `timestamp_order` cutoffs perform controlled replay filtering over the fixture pool and **do not establish pre-cutoff historical availability**.
 
-| Arm | `Recall@5` | `Recall@10` | `MRR` | `Borromean-3Way-Recall@10` | `Obstruction-Cancellation-Precision` |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **`DAG-Citation`** | `0.1667` (`1/6`) | `0.1667` (`1/6`) | `0.0694` (`5/72`) | `0.0000` (`0/1`) | `0.0833` (`1/12`) |
-| **`Pairwise-Lexical-RAG`** | `0.2500` (`1/4`) | `0.2500` (`1/4`) | `0.1000` (`1/10`) | `0.0000` (`0/1`) | `0.0714` (`1/14`) |
-| **`Rewired Null` (`B=200`, `v0.2` ref)** | `0.1013` | `0.1283` | `0.0582` | `0.0150` | `0.0156` |
-| **`Braid-v0.1`** | `1.0000` (`1/1`) | `1.0000` (`1/1`) | `0.8750` (`7/8`) | `1.0000` (`1/1`) | `0.8333` (`5/6`) |
-| **`Braid-v0.2`** | **`1.0000`** (`1/1`) | **`1.0000`** (`1/1`) | **`1.0000`** (`1/1`) | **`1.0000`** (`1/1`) | **`0.9167`** (`11/12`) |
-| **Holm–Bonferroni $p$ (`v0.2` vs Null)** | **`0.0249`** (`5/201`) | **`0.0249`** (`5/201`) | **`0.0249`** (`5/201`) | **`0.0249`** (`5/201`) | **`0.0249`** (`5/201`) |
+Because `5` of the `12` fixtures require two partners while `DAG-Citation` and `Pairwise-Lexical-RAG` emit singletons only, single-partner (`7` cases) and multi-partner (`5` cases) retrieval are reported separately below. For multi-partner recall under the exact same `top_k = 10` proposal budget, `DAG-Citation-Pair` and `Pairwise-Lexical-RAG-Pair` generate unordered pairs from their ranked singletons via exact rational mean scores `(s_i + s_j) / 2` alongside singletons (`B = 200` Maslov–Sneppen **Degree-Preserving Rewired Null** replicates, `seed = 20261211`, exact rational **Holm–Bonferroni** p-values).
+
+### Single-Partner Fixtures (`7` Cases: `GT-05`, `GT-07..GT-12`)
+
+| Arm | Output Arity (`top_k=10`) | `Recall@5` | `Recall@10` | `MRR` |
+| :--- | :--- | :---: | :---: | :---: |
+| **`DAG-Citation`** | Singleton only | `0.2857` (`2/7`) | `0.2857` (`2/7`) | `0.1190` (`5/42`) |
+| **`DAG-Citation-Pair`** | Singletons + pairs | `0.1429` (`1/7`) | `0.2857` (`2/7`) | `0.0524` (`11/210`) |
+| **`Pairwise-Lexical-RAG`** | Singleton only | `0.4286` (`3/7`) | `0.4286` (`3/7`) | `0.1714` (`6/35`) |
+| **`Pairwise-Lexical-RAG-Pair`** | Singletons + pairs | `0.1429` (`1/7`) | `0.2857` (`2/7`) | `0.0490` (`12/245`) |
+| **`Rewired Null` (`B=200`, `v0.2` ref)** | Singletons + pairs | `0.1643` | `0.2093` | `0.0932` |
+| **`Braid-v0.1`** | Singletons + pairs | `1.0000` (`7/7`) | `1.0000` (`7/7`) | `0.9286` (`13/14`) |
+| **`Braid-v0.2`** | Singletons + pairs | **`1.0000`** (`7/7`) | **`1.0000`** (`7/7`) | **`1.0000`** (`1/1`) |
+
+### Multi-Partner Fixtures (`5` Cases: `GT-01..GT-04` Borromean + `GT-06` 3-Cycle)
+
+| Arm | Output Arity (`top_k=10`) | `Recall@5` | `Recall@10` | `MRR` | `Borromean-3Way-Recall@10` (`4` cases) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **`DAG-Citation`** | Singleton only | *N/A (singleton-only)* | *N/A (singleton-only)* | *N/A (singleton-only)* | *N/A (singleton-only)* |
+| **`Pairwise-Lexical-RAG`** | Singleton only | *N/A (singleton-only)* | *N/A (singleton-only)* | *N/A (singleton-only)* | *N/A (singleton-only)* |
+| **`DAG-Citation-Pair`** | Singletons + pairs | `0.0000` (`0/5`) | `0.0000` (`0/5`) | `0.0000` (`0/1`) | `0.0000` (`0/4`) |
+| **`Pairwise-Lexical-RAG-Pair`** | Singletons + pairs | `0.0000` (`0/5`) | `0.0000` (`0/5`) | `0.0000` (`0/1`) | `0.0000` (`0/4`) |
+| **`Rewired Null` (`B=200`, `v0.2` ref)** | Singletons + pairs | `0.0130` | `0.0150` | `0.0091` | `0.0150` (`3/200`) |
+| **`Braid-v0.1`** | Singletons + pairs | `1.0000` (`5/5`) | `1.0000` (`5/5`) | `0.8000` (`4/5`) | `1.0000` (`4/4`) |
+| **`Braid-v0.2`** | Singletons + pairs | **`1.0000`** (`5/5`) | **`1.0000`** (`5/5`) | **`1.0000`** (`1/1`) | **`1.0000`** (`4/4`) |
+
+On the `5` multi-partner fixtures, neither citation paths nor surface lexical TF-IDF ranks both target partners anywhere in its unbounded singleton ranking (`0/5` cases for both; lexical TF-IDF retrieves one of two partners on `GT-06` only), so no pair-generation rule built solely from those singleton rankings recovers those fixtures. Combined across all `12` fixtures (pair-capable arms only), `Braid-v0.2` reaches `Recall@5 = 1/1`, `Recall@10 = 1/1`, `MRR = 1/1`, `Borromean-3Way-Recall@10 = 1/1`, and `Obstruction-Cancellation-Precision = 11/12` (`0.9167`), with Holm–Bonferroni `p = 5/201` (`0.0249`) on all five metrics against the degree-preserving rewired null. Read honestly, this fixture comparison demonstrates a **representational limitation** of citation graphs and surface lexical similarity when cross-repo links live in typed obstruction/cancellation structure — not a validated historical forecast or a like-for-like free-text retrieval gain.
 
 Full per-case diagnostics are recorded in [benchmarks/v01_error_analysis.md](benchmarks/v01_error_analysis.md) (`benchmarks/results_v01.json` and `benchmarks/results_v02.json`). Inspecting every `v0.1` failure caught four concrete defects cured in `v0.2`:
 1. `FALSIFIED` dead-end keys hijacking rank `#1` on two cases (`2 -> 0` via an asymmetric status firewall that blocks `FALSIFIED` cards as keys while still resurrecting `FALSIFIED` lock-bearing dead-ends via verified keys).
 2. Unscoped `aux:` transverse-channel cross-talk breaking a 3-node Wishart retrodictive cycle (`rank #2 -> #1` once auxiliary channels project strictly onto the lock's declared carrier schema).
 3. Surface vocabulary-smuggling distractors infiltrating top-3 predictions on `7/12` cases (`7/12 -> 0/12` via IDF bare-primitive invariance and explicit lexical-excess penalties).
-4. Per-channel exact-$\mathbb{Q}$ normalization paired with Borromean transverse-residual subsumption (`Obstruction-Cancellation-Precision: 0.8333 -> 0.9167`, `MRR: 0.8750 -> 1.0000`; `Recall@5`, `Recall@10`, and `Borromean-3Way-Recall@10` were already `1.0000` in `v0.1` and remained unchanged).
+4. Per-channel exact-$\mathbb{Q}$ normalization paired with Borromean transverse-residual subsumption (`Obstruction-Cancellation-Precision: 5/6 -> 11/12`, overall `MRR: 7/8 -> 1/1`; single-partner `MRR: 13/14 -> 1/1`; multi-partner `MRR: 4/5 -> 1/1`; `Recall@5`, `Recall@10`, and `Borromean-3Way-Recall@10` were already `1/1` in `v0.1` and remained unchanged).
 
 ## Live Harvest of Missed Cross-Org Convergences (`v0.3`)
 
@@ -83,7 +102,7 @@ python3 -I -B verifications/live_harvest_checks.py
 python3 -I -O -B verifications/live_harvest_checks.py
 python3 -I -B -W error verifications/live_harvest_checks.py
 
-# 4. Run full temporal leave-future-out benchmark (B=200 degree-preserving rewired null)
+# 4. Run curated-fixture replay benchmark (B=200 degree-preserving rewired null)
 python3 -B -m braid.cli bench --null-b 200 --seed 20261211
 
 # 5. Run cyclic / Borromean / Hodge convergence discovery
@@ -92,7 +111,7 @@ python3 -B -m braid.cli discover --version v0.2 --top-k 15
 
 ## Honest Boundaries
 
-Exact-$\mathbb{Q}$ RREF nullspace extraction for the Hodge 1-Laplacian is exact and free of floating-point rank drift on portfolio-scale graphs (tens to a few hundred cards), but dense exact rational elimination scales cubically with edge count and would require sparse Smith/modular linear algebra for million-node citation graphs. Likewise, our temporal leave-future-out benchmark measures convergence discovery over structured, domain-stripped `OperatorCard`s rather than end-to-end free-text extraction from uncurated PDFs; automated extraction of signed obstruction vectors from arbitrary prose remains an open downstream layer rather than a solved primitive here.
+Exact-$\mathbb{Q}$ RREF nullspace extraction for the Hodge 1-Laplacian is exact and free of floating-point rank drift on portfolio-scale graphs (tens to a few hundred cards), but dense exact rational elimination scales cubically with edge count and would require sparse Smith/modular linear algebra for million-node citation graphs. Likewise, the `42`-card / `12`-case benchmark in `braid/ingestor.py` is a **hand-authored curated fixture suite** (`provenance_kind="curated_fixture"`, `provenance_sha=""`), not a timestamped historical git-revision study: it exercises the exact-$\mathbb{Q}$ solver and isolates structural representational differences on pre-encoded `OperatorCard`s, while automated extraction of signed obstruction vectors from timestamped commits or uncurated prose remains an open downstream layer rather than a solved primitive here.
 
 ## Licence
 

@@ -24,6 +24,7 @@ from braid.hypergraph import (
 from braid.schema import (
     OperatorCard,
     VALID_CARRIERS,
+    VALID_PROVENANCE_KINDS,
     VALID_STATUSES,
     cards_payload_sha256,
     find_private_leaks,
@@ -39,6 +40,7 @@ __all__ = [
     "__version__",
     "OperatorCard",
     "VALID_CARRIERS",
+    "VALID_PROVENANCE_KINDS",
     "VALID_STATUSES",
     "cards_payload_sha256",
     "find_private_leaks",

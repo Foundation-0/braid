@@ -20,6 +20,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from braid.bench import (  # noqa: E402
+    _evaluate_arm_on_corpus,
+    _rank_dag_citation_pair,
+    _rank_pairwise_lexical_rag_pair,
+)
 from braid.hypergraph import (  # noqa: E402
     BraidEngine,
     CayleyMengerResonance,
@@ -278,6 +283,115 @@ def test_public_hygiene_leak_guard() -> dict[str, Any]:
     return {"corpus_cards": len(cards), "corpus_leaks": 0, "poison_samples_blocked": blocked}
 
 
+def test_curated_fixture_provenance_guard() -> dict[str, Any]:
+    """Verify curated fixtures carry no synthetic commit SHAs and schema fails closed on misuse."""
+    cards, gt, _ = build_public_portfolio_corpus()
+    _check(len(cards) == 42, f"Expected 42 curated fixture cards, got {len(cards)}")
+    _check(len(gt) == 12, f"Expected 12 curated fixture cases, got {len(gt)}")
+    for c in cards:
+        _check(c.provenance_kind == "curated_fixture", f"Card {c.id} not marked curated_fixture")
+        _check(c.provenance_sha == "", f"Curated fixture {c.id} must have empty provenance_sha")
+        _check(c.fixture_tag.startswith("fixture:"), f"Curated fixture {c.id} missing fixture: tag")
+
+    # Fail-closed checks: curated_fixture rejects non-empty provenance_sha; git_commit rejects non-40-hex
+    rejected = 0
+    for kwargs in (
+        {"provenance_kind": "curated_fixture", "provenance_sha": "f0math0hadamard05"},
+        {"provenance_kind": "git_commit", "provenance_sha": "f0math0hadamard05"},
+        {"provenance_kind": "live_workspace_digest", "provenance_sha": "not-a-hex-digest"},
+    ):
+        raised = False
+        try:
+            OperatorCard(
+                id="bad:prov", repo="Foundation-0/x", org="Foundation-0", pillar="pure_math_formal",
+                title="Bad Provenance", timestamp_order=1, bare_primitives=("p",),
+                invariants=("i",), scaling_law="s", **kwargs,
+            )
+        except ValueError:
+            raised = True
+        _check(raised, f"OperatorCard failed to reject invalid provenance {kwargs!r}")
+        rejected += 1
+
+    # Valid git_commit (40-char hex) and live_workspace_digest (16-char hex) succeed
+    ok_commit = OperatorCard(
+        id="ok:commit", repo="Foundation-0/x", org="Foundation-0", pillar="pure_math_formal",
+        title="Valid Commit", timestamp_order=1, bare_primitives=("p",), invariants=("i",),
+        scaling_law="s", provenance_kind="git_commit", provenance_sha="0123456789abcdef" * 2 + "01234567",
+    )
+    ok_digest = OperatorCard(
+        id="ok:digest", repo="Foundation-0/x", org="Foundation-0", pillar="pure_math_formal",
+        title="Valid Digest", timestamp_order=1, bare_primitives=("p",), invariants=("i",),
+        scaling_law="s", provenance_kind="live_workspace_digest", provenance_sha="0123456789abcdef",
+    )
+    _check(len(ok_commit.provenance_sha) == 40 and len(ok_digest.provenance_sha) == 16, "Valid provenance rejected")
+    return {"curated_fixture_cards": len(cards), "invalid_provenance_rejected": rejected}
+
+
+def test_pair_generating_baselines_and_stratification() -> dict[str, Any]:
+    """Verify pair-generating baselines are non-vacuous under top_k=10 and stratification sums 7+5=12."""
+    # Synthetic fixture where BOTH target partners are directly reachable by citations and lexical terms
+    q = OperatorCard(
+        id="syn:q", repo="Foundation-0/q", org="Foundation-0", pillar="pure_math_formal",
+        title="Query Spectral Lattice Operator", timestamp_order=3, bare_primitives=("p",),
+        invariants=("i",), scaling_law="s",
+        citations=("syn:a", "syn:b"),
+        lexical_terms=("spectral", "lattice", "operator", "bridge"),
+    )
+    a = OperatorCard(
+        id="syn:a", repo="Foundation-0/a", org="Foundation-0", pillar="pure_math_formal",
+        title="Partner Alpha Spectral", timestamp_order=1, bare_primitives=("p",),
+        invariants=("i",), scaling_law="s",
+        lexical_terms=("spectral", "bridge", "alpha"),
+    )
+    b = OperatorCard(
+        id="syn:b", repo="Foundation-0/b", org="Foundation-0", pillar="pure_math_formal",
+        title="Partner Beta Lattice", timestamp_order=2, bare_primitives=("p",),
+        invariants=("i",), scaling_law="s",
+        lexical_terms=("lattice", "operator", "beta"),
+    )
+    d = OperatorCard(
+        id="syn:d", repo="Foundation-0/d", org="Foundation-0", pillar="pure_math_formal",
+        title="Unrelated Distractor", timestamp_order=1, bare_primitives=("z",),
+        invariants=("i",), scaling_law="s",
+        lexical_terms=("unrelated", "noise"),
+    )
+    pool = [a, b, d]
+    dag_pairs = _rank_dag_citation_pair(q, pool, top_k=10)
+    rag_pairs = _rank_pairwise_lexical_rag_pair(q, pool, top_k=10)
+    _check(len(dag_pairs) <= 10 and len(rag_pairs) <= 10, "Pair baseline exceeded top_k=10 budget")
+    _check(any(tuple(sorted(p["partners"])) == ("syn:a", "syn:b") for p in dag_pairs), "DAG-Citation-Pair missed pair")
+    _check(any(tuple(sorted(p["partners"])) == ("syn:a", "syn:b") for p in rag_pairs), "RAG-Pair missed pair")
+
+    # Verify stratified counts on the 12 curated fixtures
+    cards, gt, tris = build_public_portfolio_corpus()
+    dag_s = _evaluate_arm_on_corpus("DAG-Citation", cards, gt, tris)
+    dag_p = _evaluate_arm_on_corpus("DAG-Citation-Pair", cards, gt, tris)
+    rag_s = _evaluate_arm_on_corpus("Pairwise-Lexical-RAG", cards, gt, tris)
+    rag_p = _evaluate_arm_on_corpus("Pairwise-Lexical-RAG-Pair", cards, gt, tris)
+
+    _check(dag_s["emits_pairs"] is False and rag_s["emits_pairs"] is False, "Singleton arms must set emits_pairs=False")
+    _check(dag_p["emits_pairs"] is True and rag_p["emits_pairs"] is True, "Pair arms must set emits_pairs=True")
+    _check(dag_s["multi_partner"]["comparable"] is False, "Singleton arm multi_partner must be marked comparable=False")
+    _check(dag_p["multi_partner"]["comparable"] is True, "Pair arm multi_partner must be marked comparable=True")
+    _check(
+        dag_s["single_partner"]["counts"]["total"] == 7 and dag_s["multi_partner"]["counts"]["total"] == 5,
+        f"Expected 7 single + 5 multi cases, got {dag_s['counts']}",
+    )
+    _check(
+        dag_p["multi_partner"]["both_partners_in_unbounded_singleton_ranking"] == 0
+        and rag_p["multi_partner"]["both_partners_in_unbounded_singleton_ranking"] == 0,
+        "Expected 0/5 multi-partner unbounded singleton coverage on curated fixtures",
+    )
+    return {
+        "synthetic_dag_pair_hit": True,
+        "synthetic_rag_pair_hit": True,
+        "curated_single_total": dag_s["single_partner"]["counts"]["total"],
+        "curated_multi_total": dag_s["multi_partner"]["counts"]["total"],
+        "dag_single_recall10": dag_s["single_partner"]["metrics_exact"]["Recall@10"],
+        "rag_single_recall10": rag_s["single_partner"]["metrics_exact"]["Recall@10"],
+    }
+
+
 def test_zero_bare_asserts_ast() -> dict[str, Any]:
     """Verify 0 bare `assert` AST nodes across `braid/`, `tests/`, and `verifications/`."""
     checked_files = 0
@@ -304,6 +418,8 @@ def main() -> int:
         "hodge_simplicial": test_hodge_simplicial_exactness(),
         "cayley_menger": test_cayley_menger_separation(),
         "privacy_guard": test_public_hygiene_leak_guard(),
+        "curated_fixture_provenance": test_curated_fixture_provenance_guard(),
+        "pair_baselines_and_stratification": test_pair_generating_baselines_and_stratification(),
         "r4_ast_audit": test_zero_bare_asserts_ast(),
         "all_passed": True,
     }
